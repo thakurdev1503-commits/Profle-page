@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moon Shine Cafe — Bhajanpura, Delhi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#06132A',
+        'on-background': '#FFFFFF',
+        'surface': '#06132A',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#020D25',
+        'surface-container-low': '#0F1B33',
+        'surface-container': '#131F37',
+        'surface-container-high': '#1E2A42',
+        'surface-container-highest': '#29344E',
+        'on-surface-variant': '#D8E2FF',
+        'primary': '#E7C35A',
+        'on-primary': '#3D2F00',
+        'primary-container': '#3D2F00',
+        'on-primary-container': '#FFEFCD',
+        'secondary': '#1E2A42',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#29344E',
+        'on-secondary-container': '#D8E2FF',
+        'outline': '#8F9097',
+        'outline-variant': '#2E3A54',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'success': '#6EE7B7',
+        'on-success': '#064E3B',
+        'warning': '#FCD34D',
+        'on-warning': '#451A03',
+        'scrim': '#020D25',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '20px',
+        'bottom-bar': '88px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[884px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header: Transparent Hero-Overlay Top Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-surface-container-lowest/80 backdrop-blur-md border-b border-outline-variant/60">
+      <div class="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full py-1 pr-2">
+          <span class="material-symbols-outlined text-title-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bedtime</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">Moon Shine Cafe</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg sm:gap-gutter-xl">
+          <a href="#menu" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Menu</span>
+          </a>
+          <a href="#gallery" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Gallery</span>
+          </a>
+          <a href="#visit" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Visit</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- Hero Section -->
+      <section class="relative min-h-[724px] sm:min-h-[620px] flex items-end pt-20 pb-section overflow-hidden" data-stitch-vh="min-h-[724px]===min-h-[82vh]">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqEJ63etuSUomyYvMoGfAF75chTqIdXI_vcor5ViXKeXO4rfhd7UtPucCxaJPc51Om7hgfUvYxEJBtI2oGk2-C-DF7lwJ0qsIiWA5qcYGNcWkKbZTOVOjW2ybh07N1TPC2Z9UecC-b0xIk9iGMt8In3FFKm4nWR37rAV1kKrDeSdnNz7JmasuG5zfIef_VV3OTLvUdra1jtwS4Mci24NpvDBBquvYmOtdW6H_9gMdgocvqiboVBbOVGec" alt="Warmly lit tables inside Moon Shine Cafe at night" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/75 to-surface-container-lowest/45" aria-hidden="true"></div>
+
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md max-w-xl">
+            <div class="inline-flex items-center gap-gutter-xs self-start rounded-full bg-surface-container-low/85 backdrop-blur-md border border-outline-variant px-3.5 py-1.5">
+              <span class="material-symbols-outlined text-label-md text-primary" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Bhajanpura, Delhi</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Moonlit evenings, warm plates.</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">A calm neighborhood hangout on Main Market Road for steamed momos, stone-baked pizzas, and late-evening drinks.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-secondary/85 backdrop-blur-md text-on-secondary border border-outline-variant px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+              <span data-design-text-token="label-lg">See menu</span>
+            </a>
+
+            <a href="https://wa.me/919711132648?text=Hi%20Moon%20Shine%20Cafe%2C%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">Book on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Section -->
+      <section id="menu" class="py-section bg-surface-container-low/50 border-t border-outline-variant/50">
+        <div class="max-w-5xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">Evening Menu</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              Freshly prepared to order. Tap a category to browse favorites.
+            </p>
+          </div>
+
+          <!-- Tabs Component -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-xl">
+            <div role="tablist" aria-label="Menu categories" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+              <button role="tab" id="tab-momos" aria-selected="true" aria-controls="panel-momos" tabindex="0" class="menu-tab shrink-0 rounded-full bg-primary text-on-primary px-4 sm:px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Momos</span>
+              </button>
+              <button role="tab" id="tab-pizza" aria-selected="false" aria-controls="panel-pizza" tabindex="-1" class="menu-tab shrink-0 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant px-4 sm:px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Pizza</span>
+              </button>
+              <button role="tab" id="tab-chinese" aria-selected="false" aria-controls="panel-chinese" tabindex="-1" class="menu-tab shrink-0 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant px-4 sm:px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Chinese</span>
+              </button>
+              <button role="tab" id="tab-drinks" aria-selected="false" aria-controls="panel-drinks" tabindex="-1" class="menu-tab shrink-0 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant px-4 sm:px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Drinks</span>
+              </button>
+            </div>
+
+            <!-- Panel: Momos -->
+            <div role="tabpanel" id="panel-momos" aria-labelledby="tab-momos" tabindex="0" class="menu-panel">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzjOaSp3WZT1PV-2MPZ3qbi366WGoUhw23HK2eqHs8Qfg2GDgchWKpzuljJO1tZtJginzU71oes_heSFP9Nj_T78KyWYaD7gZlZiGeK7tPoXVN8LmdiGTio6kJ58_9fAk_b1EMjHntZUqHx9_nJYKTpFKsa9xqd5CwuVgLg5uSjnnq4G691_Lqh1i515158GwDT_qgXg9l_I4OXqylPw5N5jFfHOetMferGyuyST1jAhWWrXpHu9fEOZwIZt4" alt="Steamed Veg Momos with spicy red chutney" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Steamed Veg Momos</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Soft hand-folded dumplings served hot with house red garlic chutney.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2KXAe1dxjyGfOV3Mu_G0pYQwJJlt6C2g391fJ7mzUBuMtgseY__XtnbRVAjwFum6vKkoX8OWz0x0uT0XtkJYZMpd46ZBQ4M_1fcaXF8eDL5Lfl-6MJK1f53b15ef8Hi8YmM1XxrrmkiHsltV_zZdV5mdTMTIkVZ7MGvH0lsPAyqEeIHGCz474qXdnX8LE2Tyu-cai_ktWgLbirM0BnS8QvgIKzPFLSiX71ey_uYUFF1fuNskJdgA7cqWiI_r3" alt="Charred Tandoori Momos with mint dip" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tandoori Momos</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Smoky spiced marinade finished over high flame with mint dip.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEFG1v2voXtV0myY19I8FO2GATcRjU97q79aySrE7lcEdDroH_pcVrOqCSCQvgWEU6g5DfqNo5KO8RKCLr2NqFklswny0HSh4KyamqNY1ueAtgDV_fz1HDgFxPMaB_Cr6ut5WxXjA0TQh3r3NVrpKGQYRw3w4Exa6j-5GnXqmAsKprJMpxiaI8IcFOXAEbCKZCuvp6EtEL7uTcn3XRc_KnSUSeBC47A1gblDATybQEQSj086t6MCi0tI1jk-E" alt="Crispy Kurkure Momos" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Crispy Kurkure Momos</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Crunchy golden crust outside with a warm, seasoned filling inside.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Panel: Pizza -->
+            <div role="tabpanel" id="panel-pizza" aria-labelledby="tab-pizza" tabindex="0" class="menu-panel" hidden>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgS1oZD60wJgwNkgjUD2YRa75Y5N_34K_Q5xCC1zpr7eRh9ULdUb_6B-wVOmEITVY1i8rKOuTkPy8unWrpR--FMPeilws5bF-JDhq8RYgSzJ3hn8mXzgIORF3qdqYrJLU7hxCxTtYovvlvu434UaXrTs4arbG7NeobBB-TnZgDt4YYpC-bOpAWWGauxoFu9i20oKEwsLaNHkuH_ai1kWFieCKicPf3IoNwIN6SQRBY7yzpQjos2YkxZLSf2lUk83E" alt="Classic Margherita Pizza" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Classic Margherita</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">San Marzano style tomato base, melted mozzarella, and fresh basil.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAT4jbmfIU6QqOTw2ctVhs_qFEDv1QAAesQ4foSse-EFhUq9PggWgPwlNTi0v4cZ_rernusJl5X6eaEWokfTJsfbNF_kjkFBSUxg-8gUO0wO5vT8uGrrwbtH1xzdKjDSemz-HrWBf5Zpl9cwVPE_NmOQvLPI-EKIl7sCGK3XCOVPWdd_09BWxZ-mTds3Mllt9Kk4YbHORuPzFzMuUqTe5FAjd8DLzoPgIMSefuVQf_9baB46e19aL3HxkJs" alt="Tandoori Paneer Pizza" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tandoori Paneer Pizza</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Spiced cottage cheese cubes, crisp capsicum, red onion, and golden cheese.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxSmxjFbxPBvoFiOnlgYlgRlzvolEWFHLG2J7KHtIqsTo50rPkB9nJDLvlseLfY6ANxvEEX3PPZhsdAnchIQh9DgxdiERin6jq3XvkFNqqufdWFOApiEnj2fYd9V_2Rp5emhnTroradbuCbAuYjTNLKLR6yeheY2pg6P3e7qhmuWvuOEHMf_pyaUdNZHNeevC6IoxmYnZFMVpfjRRKxCF3kVXjOh07cfBK6z-c9iD83jnvS4YkKal_Jtw8hIF25A" alt="Farmhouse Veggie Pizza" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Farmhouse Veggie</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Sweet corn, black olives, bell peppers, and herbs on a crisp crust.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Panel: Chinese -->
+            <div role="tabpanel" id="panel-chinese" aria-labelledby="tab-chinese" tabindex="0" class="menu-panel" hidden>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMr9dOemYreQdNAm_6e0f3e3dUUNrQ8LYDPz-yrfgLnVuED8VrR4Mr1YsryC8AUItc7BI_-5EMVPYdBIPN4gsUzHfTcdWYYLP9SZ2lCUPChCXGdDfm6BwPcVeGbh6BLi9V7tMPNzePOIKB9LWu9K9ZKKL54NnskidJAQoVkx0Y88BHymWJfketgr8TE7TOoITXzlvpHsTB322Q4Fqvc-OQsmtHLCufiqw7-FacoU__glVw_VaF4WmUBB178dY11Q" alt="Veg Hakka Noodles" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Veg Hakka Noodles</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Wok-tossed noodles with crisp julienned peppers, cabbage, and spring onion.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDc-F7ctv9F4japAY5S98XypOOkfJieTbuXJBtFzW9US5Q5hgeY7JJMPcX3oykgtKeOYmh_NlW1X2Wwl5yGfe2xWuj-W_-v9J9vYGeuw40bM9NGmnS2_a2j6BEuMTROFJ9rxng3FngMlC6lV_PcZOLiVFAxppR7uBGAVmkcSGKD7yL0vn-Jcz9G7ZpxzzbfZdpzujt9Srv_NUhCNJCM4hreQ4LdjXJ2WBpyznZmlqqKFyn46AVmcNkQOIWaBYSWtgK1OqqD" alt="Chilli Paneer Dry" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Chilli Paneer Dry</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Crisp paneer glazed in soy-garlic sauce with green chillies and sesame.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWlyZEc5Yl60XuSfn_0fX2pSpv0dhkM6Ihc2wo8Zcfhr1O92tnfQJ004ZkvbLu-XEK3_Pb5msum0TZkwzqOi4BqEya3_8nYqIKP8jL6Jj9xXo_fY8FjRoZQEGvGJgPryJ3JkDMmLMUfvL5eegw4DRIB4kups_useOowKzl3FS_DMVlKm079whjCBftPYr4Q9pg1lMPu3KpkL5nO722I4tIGO3reGlWJZ6ZhnMFzL7EXgbAfZD47WjuZnqVsFpNzV_lLw" alt="Veg Manchurian" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Veg Manchurian</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Savory vegetable dumplings simmered in a rich ginger-garlic glaze.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Panel: Drinks -->
+            <div role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" tabindex="0" class="menu-panel" hidden>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-stretch">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYDIVEkfi3o6MmUgiLp7nHKhDJAsvDtzTDi1IVeG8SUm9G1f48e_1LX-cY9MoBztAd9BEh7gyh9R6HC1kqqs_fNPwzig1wDqa9UAU1M_RwggZGVKTRitOz0YBSuvyfbDATPbhfLQj4I9RV-n7EjwGkKPhdnrAiGQBCwO_eLEn7iQncozIkMKmWy6bGKO4PKNpgSlLuYbT8qqJBLWMJwG_q4hrftlQPBQ_3dPCpRTDlTWzEWq5UtD8PbxAw6n1SRkc" alt="Oreo Thick Shake" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Oreo Thick Shake</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Chilled chocolate cookie shake topped with whipped cream and crumble.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCr0EOIGh4eXwfVB0krzNJeY_CyEnsEThtKs006_juNGP-gSOASEtqy0OcfhMHWUrV3AR59qtPmXB8hqnRPIaTzN6uB1Jomv8Uf4eShQu5hAAqKh3y4lC-zGUgOqSfdMZA7Vo2FDg-wpVlv6Sy7zDhjnapxCoE06OrYGztnmYmTgSm2n3atZl2bdyPNEbQ5-Z_TkBv7bdO-7n_66fhJzh8FKxxr6vOuEz04MbMLUfj0PmggpUji0Ra7IQtDPghFZaPCkQ" alt="Virgin Mint Mojito" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Virgin Mint Mojito</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Crushed ice, fresh garden mint, and zesty lime over sparkling soda.</p>
+                  </div>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col overflow-hidden rounded-lg bg-surface-container border border-outline-variant">
+                  <div class="aspect-[4/3] w-full bg-surface-container-high overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmPAAcUNIXUjsfRKYje2hvk9R13dS9IP8hXqqL0VCLt5xLHMqWrxczSp6s7AvkuwICpRe5-hLZ8IKpbn5wUzz0H2mL7PciebUEMGaIinHiW3UwinRHQLfxKH4wNp90KFJDk2oHkrxFuc7t121Wi8XPxEUb7x92mrbTGLIVfHwX43Xn2AqJAWr_IxFYA2gMfPSRq-m3T2SFK9sQPVBFyrGxeDQhp29zQv55QyWMgvbAZDblx1qkurn2qz-bR_RNE-O-" alt="Classic Cold Coffee" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-sm">
+                    <header class="flex items-start justify-between gap-gutter-sm">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Classic Cold Coffee</h3>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums shrink-0">[price]</span>
+                    </header>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Smooth blended espresso and chilled milk finished with cocoa dust.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Section (6 Photos) -->
+      <section id="gallery" class="py-section border-t border-outline-variant/50">
+        <div class="max-w-5xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">Inside Moon Shine</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              Warm lights, quiet corners, and plates made to share.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md sm:gap-gutter-lg">
+            <figure class="aspect-square overflow-hidden rounded-md bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9UYuI5MnhiKGnrRlpguFurtzHJdD_nEjZZkp6hdNsxvQ045U5hnfj9EfD5sFgJaDROoWbRYttjddj2EjRMLjCeEJpJfeQAERanwiHBP-zoJgfJUN4SReHxgAEOkaX4NH7ZqDhrlxnO0DzHo6N3hxW15lr1ZnglkqXfrgrv7oyX3PqV0zXhYyeUhgxpcnhCWNM2quZbU2cFD1ma4QFUVCE_Iyd50d5Vpv-QYfi8zx5gwB9" alt="Cozy corner booth with warm string lights" class="w-full h-full object-cover transition-transform duration-surface-enter hover:scale-105">
+            </figure>
+            <figure class="aspect-square overflow-hidden rounded-md bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAL8TEfkk2-b0YtMxoP2eNGBCPPt-Fol89EKjUIlk8bmcQgbruKg_IWK39mhkxGTM7W9sxrZ0FfrU-rgGmNezTekhjzP9d560CaeqadjWLcZ89OuQ5jUNgEOOZ-BROdVtR79emgfIwPfpVRjW_BSy4mtjoGTEujlF2EtGVyjzMO0OgpNiNQsVBdMZvMETkdLBM743voexnuLB9VOj5cnFn8fkXgY1My04VQteOJ5ee1jg-9" alt="Friends sharing momos, pizza, and drinks" class="w-full h-full object-cover transition-transform duration-surface-enter hover:scale-105">
+            </figure>
+            <figure class="aspect-square overflow-hidden rounded-md bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFkRKFc71OS1G6N3L2OeIBuGxYKeum3MtsGKLwp58yPIXLPIwFVMK5JdiGxl2-WMPwMTzSnxyMpzb8OhsfLcFn0yPwkrFHA3-zWRFHDXffXOWVvRiWPNowSjiA7-4f7R3VjMlJxY9oEfiyqkx2ecYXCgz8vkUr-3f3hgwVsIwuINHh19kJoppJI7tbKJ-gGLy89ZQn1JDt7XP7nDbkE5QQRew93BGrFAe4NsCdiQaMJEF2VA" alt="Evening coffee and iced drinks on a dark table" class="w-full h-full object-cover transition-transform duration-surface-enter hover:scale-105">
+            </figure>
+            <figure class="aspect-square overflow-hidden rounded-md bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDebrsnS1EFXzizni5kxDapRYrN58xtEUl5YMNnwZY2HK7XaXs6PiX0eXbJe0VruP3fVt56etN31VVYrJR0LdfA3PZfwCtAm0Rqkviig2LRuReHeSLKp_ptl6BX-qNBc9-_J_YmSxsR_dlMOAvBWy7ADO844KaWz13wMdxRcVfyFbLavF2Ki7xZQCEHKhpmr7Nnm2EZ2zApwnK6rXbz2od2F1j8nDusGkUPg-Mz92yCqB8T" alt="Minimalist cafe counter with golden under-glow" class="w-full h-full object-cover transition-transform duration-surface-enter hover:scale-105">
+            </figure>
+            <figure class="aspect-square overflow-hidden rounded-md bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdc-4gaRMImUuq-rA3XMuChv9G3H3DYjeMqKghQm0Qy_gjYl1038xANFdckOmQgbdhBnW6bsA41b-nI2yjGV4sK1cJx9hIKwfDjbv-wYSrcNOYbAFp_DrMIhJ7sC4eCulyqIkK5cz0JhZjbjGPIoDt1SeZ9EEpB_mD76ngXwUfvVsgDlNPeAcvWTIZtNXgi018yoShg3KzyAO2hzIoPGX27FSbMdKn-6Bj_wLB6ZnHIXaNMw" alt="Glowing crescent moon wall accent inside the cafe" class="w-full h-full object-cover transition-transform duration-surface-enter hover:scale-105">
+            </figure>
+            <figure class="aspect-square overflow-hidden rounded-md bg-surface-container border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC49EHOQVOT3DzoJyf6JpJ-B_RtQMXadY9M_rc8SwP_X7-160iQeFf7nMdltFwDkDy_N5KOFOQaPb_VAKCRWKGc7kI2QBKgGp6qaa0qMRiaX_oNzAmVndUzs60FOtFuJG2f3Tog8iT6JuTdvbAV5EcEODvN3Fd5zcjx40tgNacqpeL7uU2lSO3pl0gbgPJLW6wl8Dsb_nZNLXzOr3p4yyur0J6fDp_YnMEfy-Mn-XE45HSTFw" alt="Moon Shine Cafe street-facing window at dusk" class="w-full h-full object-cover transition-transform duration-surface-enter hover:scale-105">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit & Reservation Section -->
+      <section id="visit" class="py-section bg-surface-container-low/50 border-t border-outline-variant/50">
+        <div class="max-w-5xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-start">
+
+          <!-- Visit Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-xl rounded-xl bg-surface-container border border-outline-variant p-gutter-xl">
+            <header class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Visit Us</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Open daily · [Timings]</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-primary mt-0.5 shrink-0" aria-hidden="true">location_on</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  B-3 Gali No. 1, Main Market Road, Bhajanpura, Delhi 110090
+                </p>
+              </div>
+
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">call</span>
+                <a href="tel:+919711132648" class="font-label text-label-sm text-on-surface hover:text-primary transition-colors duration-state-change tabular-nums">
+                  <span data-design-text-token="label-sm">097111 32648</span>
+                </a>
+              </div>
+            </div>
+
+            <footer>
+              <a href="https://maps.google.com/?q=Moon+Shine+Cafe+B-3+Gali+No.+1+Main+Market+Road+Bhajanpura+Delhi+110090" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-secondary text-on-secondary border border-outline-variant px-6 py-3 font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+                <span data-design-text-token="label-lg">Open in Maps</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Reservation Form -->
+          <div class="flex flex-col gap-gutter-xl rounded-xl bg-surface-container border border-outline-variant p-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Reserve a Table</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Quick booking—your details open directly in WhatsApp.
+              </p>
+            </div>
+
+            <form id="reservation-form" class="flex flex-col gap-gutter-lg">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Name</span>
+                <input id="res-name" name="name" type="text" required placeholder="Your name" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-lg py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Guests</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined text-title-md text-primary absolute left-3.5 pointer-events-none">group</span>
+                    <input id="res-guests" name="guests" type="number" min="1" max="20" value="2" required inputmode="numeric" class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-3 py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+                  </div>
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Date</span>
+                  <input id="res-date" name="date" type="date" required class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Time</span>
+                  <input id="res-time" name="time" type="time" value="19:30" required class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none tabular-nums">
+                </label>
+              </div>
+
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Send on WhatsApp</span>
+              </button>
+
+              <p id="res-status" class="font-body text-body-sm text-success text-center" hidden></p>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/60 pt-gutter-xl pb-bottom-bar md:pb-section">
+      <div class="max-w-5xl mx-auto px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Moon Shine Cafe</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            B-3 Gali No. 1, Main Market Road, Bhajanpura, Delhi 110090
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-gutter-xs">
+          <a href="tel:+919711132648" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary hover:underline tabular-nums">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="label-sm">097111 32648</span>
+          </a>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Unofficial demo</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Fixed Mobile Bottom Bar -->
+    <nav aria-label="Quick actions" class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant">
+      <div class="grid grid-cols-3 h-16">
+        <a href="https://wa.me/919711132648?text=Hi%20Moon%20Shine%20Cafe!" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 text-primary hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">WhatsApp</span>
+        </a>
+
+        <a href="tel:+919711132648" class="flex flex-col items-center justify-center gap-0.5 text-on-surface hover:bg-surface-container-low transition-colors duration-state-change border-x border-outline-variant/60">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Call</span>
+        </a>
+
+        <a href="https://maps.google.com/?q=Moon+Shine+Cafe+B-3+Gali+No.+1+Main+Market+Road+Bhajanpura+Delhi+110090" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Directions</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      // Menu tab switching
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.menu-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.menu-panel'));
+
+      function activateTab(selectedTab) {
+        tabs.forEach(function (tab) {
+          var isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+          if (isSelected) {
+            tab.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant', 'hover:bg-surface-container-high');
+            tab.classList.add('bg-primary', 'text-on-primary');
+          } else {
+            tab.classList.remove('bg-primary', 'text-on-primary');
+            tab.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant', 'hover:bg-surface-container-high');
+          }
+        });
+
+        var targetId = selectedTab.getAttribute('aria-controls');
+        panels.forEach(function (panel) {
+          if (panel.id === targetId) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateTab(tab);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var nextIndex = null;
+          if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') nextIndex = 0;
+          if (e.key === 'End') nextIndex = tabs.length - 1;
+          if (nextIndex !== null) {
+            e.preventDefault();
+            tabs[nextIndex].focus();
+            activateTab(tabs[nextIndex]);
+          }
+        });
+      });
+
+      // Default date to today
+      var dateInput = document.getElementById('res-date');
+      if (dateInput && !dateInput.value) {
+        try {
+          var now = new Date();
+          var yyyy = now.getFullYear();
+          var mm = String(now.getMonth() + 1).padStart(2, '0');
+          var dd = String(now.getDate()).padStart(2, '0');
+          dateInput.value = yyyy + '-' + mm + '-' + dd;
+        } catch (err) {}
+      }
+
+      // WhatsApp reservation form
+      var form = document.getElementById('reservation-form');
+      var statusEl = document.getElementById('res-status');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('res-name').value || '').trim();
+          var guests = document.getElementById('res-guests').value || '2';
+          var date = document.getElementById('res-date').value || '';
+          var time = document.getElementById('res-time').value || '';
+          var message = 'Hi Moon Shine Cafe, I would like to book a table.\n'
+            + 'Name: ' + name + '\n'
+            + 'Guests: ' + guests + '\n'
+            + 'Date: ' + date + '\n'
+            + 'Time: ' + time;
+          var waUrl = 'https://wa.me/919711132648?text=' + encodeURIComponent(message);
+          if (statusEl) {
+            statusEl.textContent = 'Opening WhatsApp for ' + name + ' (' + guests + ' guests)...';
+            statusEl.removeAttribute('hidden');
+          }
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
