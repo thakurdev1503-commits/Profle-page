@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gorilla Brothers (Cafe) — Laxmi Nagar, Delhi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#000000',
+        'on-ink': '#FFFFFF',
+        'paper': '#FFFFFF',
+        'on-paper': '#000000',
+        'electric-yellow': '#FFE600',
+        'on-electric-yellow': '#000000',
+        'surface': '#FFFFFF',
+        'on-surface': '#000000',
+        'surface-inverse': '#000000',
+        'on-surface-inverse': '#FFFFFF',
+        'surface-muted': '#F3F0EF',
+        'on-surface-muted': '#1C1B1B',
+        'border': '#000000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'warning': '#855300',
+        'on-warning': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Reddit Sans"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['84px', { lineHeight: '0.88', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '0.95', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-lg': ['56px', { lineHeight: '0.92', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '0.95', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '1.0', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.05', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '1.1', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '1.45', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['13px', { lineHeight: '1.2', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '1.2', letterSpacing: '0.8px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'snap': '80ms',
+        'ticker': '18000ms',
+      },
+      transitionDelay: {
+        'snap': '0ms',
+        'ticker': '0ms',
+      },
+      transitionTimingFunction: {
+        'snap': 'linear',
+        'ticker': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 18s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-on-paper font-body antialiased selection:bg-electric-yellow selection:text-on-electric-yellow"><div style="background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px">Unofficial demo. Bookings, orders and calls go to the designer, not the cafe. Prices and timings are samples.</div>
+
+  <div class="min-h-[884px] flex flex-col bg-paper text-on-paper pb-20 md:pb-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Utility Bar -->
+    <header class="sticky top-0 z-40 bg-ink text-on-ink border-b-4 border-border">
+      <div class="max-w-5xl mx-auto flex items-center justify-between px-page-margin py-gutter-sm gap-gutter-sm">
+        <a href="#top" class="font-display text-headline-md uppercase tracking-tight text-electric-yellow">
+          <span data-design-text-token="headline-md">GORILLA BROTHERS</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-electric-yellow text-on-electric-yellow px-gutter-sm py-gutter-xs border-2 border-paper">
+            UNOFFICIAL DEMO
+          </span>
+          <a href="#menu" class="hidden sm:inline-flex items-center bg-paper text-on-paper px-gutter-md py-gutter-xs font-label text-label-sm uppercase border-2 border-paper hover:bg-electric-yellow hover:text-on-electric-yellow transition-colors duration-snap">
+            <span data-design-text-token="label-sm">MENU</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- HERO: Giant stacked type filling the screen with food photo cutting across it -->
+      <section class="relative bg-ink text-on-ink border-b-4 border-border overflow-hidden">
+        <div class="max-w-5xl mx-auto px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+
+          <!-- Location Tag -->
+          <div class="flex items-center justify-between gap-gutter-sm border-b-2 border-electric-yellow pb-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-yellow">
+              LAXMI NAGAR // METRO PILLAR 48
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">
+              CAFE
+            </span>
+          </div>
+
+          <!-- Stacked Giant Type + Cutting Food Photo -->
+          <div class="relative py-gutter-sm">
+            <h1 class="relative z-10 font-display text-display-xl uppercase text-on-ink leading-none select-none overflow-hidden">
+              <span data-design-text-token="display-xl" class="block">GORILLA</span>
+              <span data-design-text-token="display-xl" class="block text-electric-yellow">BROTHERS</span>
+            </h1>
+
+            <!-- Food photo cutting across the stacked type -->
+            <div class="relative z-20 mt-gutter-xs mb-gutter-sm mx-gutter-sm border-4 border-paper bg-ink">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlJLaMK4ijiKu1cXmxNmUsfm-Y7HolHJ0cgYafKDX1h_RNjpED694_NbuX2rtiGu4fII5F7mUZsq6PC6r0QVpX2P4eVxkIjzB07H-Pe5Jod3DKka-fa_vGThkE6oJw2d3lxcWYGbALF7W-RKNrrAcWJ1imD9-nRnXnQI1xUYmItbsU3xgTQtUapfhf7lSpDS61Wyiu4JYbbrdbkwVVR3E1Gsz6GmvusLSwhplweeCrl3qJVGO7UfvNdvU5lg" alt="Double smash cheeseburger with melted cheddar at Gorilla Brothers Cafe" class="w-full h-56 sm:h-72 object-cover block">
+              <div class="bg-electric-yellow text-on-electric-yellow px-gutter-sm py-gutter-xs border-t-4 border-border flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">
+                  R-38, VIKAS MARG
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tabular-nums">
+                  93126 55343 (demo)
+                </span>
+              </div>
+            </div>
+
+            <div class="relative z-10 font-display text-display-lg uppercase text-on-ink leading-none">
+              <span data-design-text-token="display-lg" class="block">BURGERS. FRIES.</span>
+              <span data-design-text-token="display-lg" class="block text-electric-yellow">NO NOISE.</span>
+            </div>
+          </div>
+
+          <!-- Primary Hero CTAs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <!-- COMPONENT: button-secondary -->
+            <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-paper text-on-paper border-4 border-paper rounded-none px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-wider transition-colors duration-snap ease-snap hover:bg-electric-yellow hover:text-on-electric-yellow hover:border-electric-yellow">
+              <span data-design-text-token="label-lg">SEE MENU</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <!-- COMPONENT: button-primary -->
+            <a href="#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-electric-yellow text-on-electric-yellow border-4 border-electric-yellow rounded-none px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-wider transition-colors duration-snap ease-snap hover:bg-paper hover:text-on-paper hover:border-paper">
+              <span data-design-text-token="label-lg">BOOK ON WHATSAPP</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STANDOUT FEATURE: Scrolling Ticker Band 1 -->
+      <div class="bg-electric-yellow text-on-electric-yellow border-b-4 border-border overflow-hidden py-gutter-sm" aria-label="Cafe highlights ticker">
+        <div class="ticker-track font-label text-label-lg uppercase tracking-wider">
+          <span class="px-gutter-md">01 BURGERS // 02 SANDWICHES // 03 FRIES // 04 DRINKS // R-38 VIKAS MARG // NEAR METRO PILLAR 48 // UNOFFICIAL DEMO //</span>
+          <span class="px-gutter-md" aria-hidden="true">01 BURGERS // 02 SANDWICHES // 03 FRIES // 04 DRINKS // R-38 VIKAS MARG // NEAR METRO PILLAR 48 // UNOFFICIAL DEMO //</span>
+        </div>
+      </div>
+
+      <!-- MENU: Numbered Poster List -->
+      <section id="menu" class="bg-paper text-on-paper border-b-4 border-border">
+        <div class="max-w-5xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+
+          <div class="flex flex-col gap-gutter-xs border-b-4 border-border pb-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ink text-on-ink px-gutter-sm py-gutter-xs self-start">
+              POSTER MENU
+            </span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-paper">
+              <span data-design-text-token="display-lg-mobile">WHAT WE SERVE</span>
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-paper">
+              All items made fresh to order. *Prices are samples.
+            </p>
+          </div>
+
+          <!-- Category Jump Strip -->
+          <!-- COMPONENT: list-interactive -->
+          <nav aria-label="Menu categories">
+            <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="grid grid-cols-2 sm:grid-cols-4 border-4 border-border bg-paper divide-y-4 sm:divide-y-0 sm:divide-x-4 divide-border">
+              <li>
+                <a href="#burgers" class="block px-gutter-md py-gutter-sm bg-electric-yellow text-on-electric-yellow font-label text-label-lg uppercase text-center">
+                  <span data-design-text-token="label-lg">01 BURGERS</span>
+                </a>
+              </li>
+              <li>
+                <a href="#sandwiches" class="block px-gutter-md py-gutter-sm bg-paper text-on-paper font-label text-label-lg uppercase text-center hover:bg-ink hover:text-on-ink">
+                  <span data-design-text-token="label-lg">02 SANDWICHES</span>
+                </a>
+              </li>
+              <li>
+                <a href="#fries" class="block px-gutter-md py-gutter-sm bg-paper text-on-paper font-label text-label-lg uppercase text-center hover:bg-ink hover:text-on-ink">
+                  <span data-design-text-token="label-lg">03 FRIES</span>
+                </a>
+              </li>
+              <li>
+                <a href="#drinks" class="block px-gutter-md py-gutter-sm bg-paper text-on-paper font-label text-label-lg uppercase text-center hover:bg-ink hover:text-on-ink">
+                  <span data-design-text-token="label-lg">04 DRINKS</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Menu Poster Blocks -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+            <!-- 01 BURGERS -->
+            <article id="burgers" class="flex flex-col border-4 border-border bg-paper">
+              <div class="flex items-center justify-between bg-ink text-on-ink px-gutter-md py-gutter-sm border-b-4 border-border">
+                <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-electric-yellow">
+                  <span data-design-text-token="headline-lg-mobile">01 // BURGERS</span>
+                </h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">4 ITEMS</span>
+              </div>
+              <!-- COMPONENT: list-two-line -->
+              <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y-4 divide-border bg-paper">
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Classic Smash Burger</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Seared patty, cheddar slice, house pickles, toasted bun</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹179*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Double Gorilla Melt</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Double patty, double cheese, caramelized onions, smoky sauce</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹249*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Crispy Chicken Crunch</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Fried spiced chicken fillet, shredded slaw, garlic mayo</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹199*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Spicy Paneer Stack</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Crisp peri-peri paneer slab, jalapenos, mint-chili glaze</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹189*</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- 02 SANDWICHES -->
+            <article id="sandwiches" class="flex flex-col border-4 border-border bg-paper">
+              <div class="flex items-center justify-between bg-ink text-on-ink px-gutter-md py-gutter-sm border-b-4 border-border">
+                <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-electric-yellow">
+                  <span data-design-text-token="headline-lg-mobile">02 // SANDWICHES</span>
+                </h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">3 ITEMS</span>
+              </div>
+              <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y-4 divide-border bg-paper">
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Vikas Marg Club Grill</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Triple-decker toastie, spiced filling, melted mozzarella</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹169*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Peri-Peri Chicken Melt</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Charred chicken strips, red onion, toasted sourdough</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹189*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Street Cheese &amp; Corn</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Sweet corn, green chili, buttered crisp-pressed bread</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹139*</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- 03 FRIES -->
+            <article id="fries" class="flex flex-col border-4 border-border bg-paper">
+              <div class="flex items-center justify-between bg-ink text-on-ink px-gutter-md py-gutter-sm border-b-4 border-border">
+                <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-electric-yellow">
+                  <span data-design-text-token="headline-lg-mobile">03 // FRIES</span>
+                </h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">3 ITEMS</span>
+              </div>
+              <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y-4 divide-border bg-paper">
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Classic Salted Fries</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Crisp golden cut, sea salt, house ketchup</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹99*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Loaded Cheese &amp; Jalapeno</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Warm cheddar sauce, pickled jalapenos, chili flakes</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹159*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Masala Peri-Peri Fries</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Tossed in house spice dust, served with garlic dip</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹129*</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- 04 DRINKS -->
+            <article id="drinks" class="flex flex-col border-4 border-border bg-paper">
+              <div class="flex items-center justify-between bg-ink text-on-ink px-gutter-md py-gutter-sm border-b-4 border-border">
+                <h3 class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-electric-yellow">
+                  <span data-design-text-token="headline-lg-mobile">04 // DRINKS</span>
+                </h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">3 ITEMS</span>
+              </div>
+              <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y-4 divide-border bg-paper">
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">House Cold Coffee</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Strong espresso blend, chilled milk, dark cocoa dust</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹119*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Thick Chocolate Shake</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Double fudge ice cream shake, crushed cookie crumble</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹149*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-md px-gutter-md py-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-title text-title-md uppercase text-on-paper">Mint Lime Cooler</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">Fresh lime, crushed mint, black salt, sparkling soda</span>
+                  </div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums shrink-0 text-on-paper bg-electric-yellow px-gutter-sm py-gutter-xs border-2 border-border">₹89*</span>
+                </li>
+              </ul>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- STANDOUT FEATURE: Scrolling Ticker Band 2 -->
+      <div class="bg-ink text-electric-yellow border-b-4 border-border overflow-hidden py-gutter-sm" aria-label="Location ticker">
+        <div class="ticker-track font-label text-label-lg uppercase tracking-wider">
+          <span class="px-gutter-md">RAW FLASH // NO FILTERS // R-38 VIKAS MARG // NEAR METRO PILLAR 48 // CALL 93126 55343 (demo) //</span>
+          <span class="px-gutter-md" aria-hidden="true">RAW FLASH // NO FILTERS // R-38 VIKAS MARG // NEAR METRO PILLAR 48 // CALL 93126 55343 (demo) //</span>
+        </div>
+      </div>
+
+      <!-- GALLERY: Hard-edged Grid -->
+      <section id="gallery" class="bg-ink text-on-ink border-b-4 border-border">
+        <div class="max-w-5xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+
+          <div class="flex items-end justify-between gap-gutter-md border-b-4 border-electric-yellow pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-yellow">
+                DIRECT FLASH
+              </span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-ink">
+                <span data-design-text-token="display-lg-mobile">ON THE TRAY</span>
+              </h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">
+              04 SHOTS
+            </span>
+          </div>
+
+          <!-- 2x2 Hard-Edged Grid -->
+          <div class="grid grid-cols-2 gap-gutter-xs bg-electric-yellow p-gutter-xs border-4 border-electric-yellow">
+            <figure class="bg-ink flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNrUkVbQWhFCdwvhD0M6n76ttUnprtFEBxPjKSCybkkyoxR9MZbNKlxfktRV8sPsCUrKaluM2wff1QzwN1etMJASTKOawG-GfBLKoSuJ3W9bW5AfT02fERpvyzOC20gJClV0PvoZVaGvEZg-SGIZrHEsJsOxCgGG2zlTu_TIb4K6bJ7lAdNYHExOHoLY9Ms6PPcz8HCGCys6FiCKnyx7Q05uiecbeccplC--MEEe4tMQTf_Ydz1whLVoQEad0" alt="Smash burger on stainless steel tray" class="w-full aspect-square object-cover block">
+              <figcaption class="px-gutter-sm py-gutter-xs bg-ink text-on-ink border-t-4 border-electric-yellow">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-yellow">01 / BURGER</span>
+              </figcaption>
+            </figure>
+
+            <figure class="bg-ink flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2Du3qt5gqyUTV7JhOtvIb-c1W6i1cO5g6fyeU4wjyAls49_KtPqOgCM9NWnM5hbxxp5Dn00gqSJBheZUI9zRFluIv59xVpcfaAtvMGfcAXKzkJaRauhT2Kc9ocKKuM9RiM4J-UEewok6uSv9j67zcMb1vqs655-dCsxafsBPv6tt6P6tFAByZhML96H-QZNk0nnVcHlNKwaLxBbyYaVLSL8iwm6MfLK_kqSPt52ViYRNh-qZUM5Fj-iUpVeKf" alt="Loaded cheese fries with jalapenos" class="w-full aspect-square object-cover block">
+              <figcaption class="px-gutter-sm py-gutter-xs bg-ink text-on-ink border-t-4 border-electric-yellow">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-yellow">02 / FRIES</span>
+              </figcaption>
+            </figure>
+
+            <figure class="bg-ink flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvA-ZKhsnV4yzTlbgwAM0k27pmdnaW9zQGiSHNwXORfewtAdP4L1K5F2OgPB7v3to1IdFJhq77Yt1midrNV5bco3nU2hN3ZNmKzA0UPHxlb2PHiY3orML8qY6kCrddUxjrM4feBAQLKJtRu4SeD8o1VJnrYXqx-bNibQ0SwGqSWEgK4JPxdVJYNtdK34WLIzYwOHAAoMCvt3K1td_0PKJGGE0PfGBNFMWlwnoawM2L2-vmP9ivM4VkNGjuc2tDbwm_0g" alt="Thick toasted grilled sandwich" class="w-full aspect-square object-cover block">
+              <figcaption class="px-gutter-sm py-gutter-xs bg-ink text-on-ink border-t-4 border-electric-yellow">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-yellow">03 / SANDWICH</span>
+              </figcaption>
+            </figure>
+
+            <figure class="bg-ink flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD856XTnvh2c1LabdMz_pi6gHJKOAV0CQXL5GrbfsxP5o4lg60w128lLLgwQZBpcLomNwZZivmMQgw2phL5tiXbmMtN4_kbmvQvTLwiPemLNRXsmzlaGC2FHbIszTPxdSO8X2smhB2MPNE_xnYfeO8xWOzxHJZNINhQard4yJbIRJ6kw311tTrOh9H5l6GD7xKVSOPM3yF1Sozvj_vihjGko_YWUDE0sizwI8j8CkD8CgECDFZxKUVQ0h0beA" alt="Iced cold coffee and chocolate shake" class="w-full aspect-square object-cover block">
+              <figcaption class="px-gutter-sm py-gutter-xs bg-ink text-on-ink border-t-4 border-electric-yellow">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-yellow">04 / COFFEE</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RESERVE + VISIT US -->
+      <section id="reserve" class="bg-paper text-on-paper border-b-4 border-border">
+        <div class="max-w-5xl mx-auto px-page-margin py-section grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+
+          <!-- WhatsApp Reservation Form -->
+          <div class="flex flex-col gap-gutter-md border-4 border-border bg-paper p-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs border-b-4 border-border pb-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-electric-yellow text-on-electric-yellow px-gutter-sm py-gutter-xs self-start border-2 border-border">
+                TABLE BOOKING
+              </span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-paper">
+                <span data-design-text-token="display-lg-mobile">BOOK ON WHATSAPP</span>
+              </h2>
+            </div>
+
+            <form id="whatsapp-booking-form" class="flex flex-col gap-gutter-md" novalidate>
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-paper">Your Name</span>
+                <input id="guest-name" type="text" required placeholder="e.g. Kabir Verma" class="w-full bg-paper text-on-paper border-4 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-md focus:border-border focus:ring-0 focus:bg-electric-yellow focus:text-on-electric-yellow">
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-paper">Guests</span>
+                  <input id="guest-count" type="number" min="1" max="20" value="2" inputmode="numeric" class="w-full bg-paper text-on-paper border-4 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-md tabular-nums focus:border-border focus:ring-0 focus:bg-electric-yellow focus:text-on-electric-yellow">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-paper">Time</span>
+                  <input id="booking-time" type="text" placeholder="Today 7:30 PM" class="w-full bg-paper text-on-paper border-4 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-md focus:border-border focus:ring-0 focus:bg-electric-yellow focus:text-on-electric-yellow">
+                </label>
+              </div>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-on-paper">Order / Note (Optional)</span>
+                <input id="booking-note" type="text" placeholder="2 Smash Burgers + Fries" class="w-full bg-paper text-on-paper border-4 border-border rounded-none px-gutter-md py-gutter-sm font-body text-body-md focus:border-border focus:ring-0 focus:bg-electric-yellow focus:text-on-electric-yellow">
+              </label>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-electric-yellow text-on-electric-yellow border-4 border-border rounded-none px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-wider transition-colors duration-snap ease-snap hover:bg-ink hover:text-on-ink">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">SEND ON WHATSAPP</span>
+              </button>
+
+              <p id="booking-feedback" class="hidden font-label text-label-sm uppercase bg-ink text-electric-yellow p-gutter-sm border-2 border-border" role="status"></p>
+            </form>
+          </div>
+
+          <!-- Address, Timings Placeholder, Phone & Open in Maps -->
+          <div class="flex flex-col justify-between gap-gutter-md border-4 border-border bg-electric-yellow text-on-electric-yellow p-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="border-b-4 border-border pb-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-ink text-on-ink px-gutter-sm py-gutter-xs inline-block mb-gutter-xs">
+                  FIND THE SPOT
+                </span>
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-electric-yellow">
+                  <span data-design-text-token="display-lg-mobile">LAXMI NAGAR</span>
+                </h2>
+              </div>
+
+              <!-- COMPONENT: list-leading-icon -->
+              <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon" class="border-4 border-border divide-y-4 divide-border bg-paper text-on-paper">
+                <li class="flex items-start gap-gutter-md px-gutter-md py-gutter-md">
+                  <span class="material-symbols-outlined text-on-paper shrink-0" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">
+                    R-38, Vikas Marg, near Metro Pillar 48, Laxmi Nagar, Delhi 110092
+                  </span>
+                </li>
+                <li class="flex items-start gap-gutter-md px-gutter-md py-gutter-md">
+                  <span class="material-symbols-outlined text-on-paper shrink-0" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-paper">
+                    12 pm to 11 pm (sample)
+                  </span>
+                </li>
+                <li class="flex items-center gap-gutter-md px-gutter-md py-gutter-md">
+                  <span class="material-symbols-outlined text-on-paper shrink-0" aria-hidden="true">call</span>
+                  <a href="tel:+919312655343" class="font-label text-label-lg tabular-nums underline text-on-paper">
+                    <span data-design-text-token="label-lg">93126 55343 (demo)</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- COMPONENT: button-with-icon -->
+            <a href="https://maps.google.com/?q=R-38+Vikas+Marg+near+Metro+Pillar+48+Laxmi+Nagar+Delhi+110092" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-ink text-on-ink border-4 border-border rounded-none px-gutter-lg py-gutter-md font-label text-label-lg uppercase tracking-wider transition-colors duration-snap ease-snap hover:bg-paper hover:text-on-paper">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-lg">OPEN IN MAPS</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ink text-on-ink px-page-margin py-gutter-lg border-t-4 border-border">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-ink">
+          GORILLA BROTHERS (CAFE) // LAXMI NAGAR, DELHI 110092
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-yellow">
+          UNOFFICIAL DEMO — SAMPLE PRICES &amp; TIMINGS
+        </span>
+      </div>
+    </footer>
+
+    <!-- Fixed Mobile Action Bar (Phones) -->
+    <nav aria-label="Quick contact actions" class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-ink border-t-4 border-border">
+      <div class="grid grid-cols-3 divide-x-4 divide-border">
+        <a href="https://wa.me/919312655343?text=Hi%20Gorilla%20Brothers%2C%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-gutter-xs bg-electric-yellow text-on-electric-yellow py-gutter-md font-label text-label-sm uppercase">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-sm">WHATSAPP</span>
+        </a>
+        <a href="tel:+919312655343" class="flex items-center justify-center gap-gutter-xs bg-paper text-on-paper py-gutter-md font-label text-label-sm uppercase">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-sm">CALL</span>
+        </a>
+        <a href="https://maps.google.com/?q=R-38+Vikas+Marg+near+Metro+Pillar+48+Laxmi+Nagar+Delhi+110092" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-gutter-xs bg-ink text-on-ink py-gutter-md font-label text-label-sm uppercase">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+          <span data-design-text-token="label-sm">DIRECTIONS</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('whatsapp-booking-form');
+      var feedback = document.getElementById('booking-feedback');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (document.getElementById('guest-name').value || '').trim() || 'Guest';
+        var guests = (document.getElementById('guest-count').value || '2').trim();
+        var time = (document.getElementById('booking-time').value || '').trim() || 'Today';
+        var note = (document.getElementById('booking-note').value || '').trim();
+
+        var text = 'Hi Gorilla Brothers! Table booking for ' + name + ' (' + guests + ' guests) at ' + time + '.';
+        if (note) {
+          text += ' Note: ' + note;
+        }
+
+        var waUrl = 'https://wa.me/919312655343?text=' + encodeURIComponent(text);
+        if (feedback) {
+          feedback.textContent = 'READY FOR WHATSAPP: ' + name.toUpperCase() + ' // ' + guests + ' GUESTS // ' + time.toUpperCase();
+          feedback.classList.remove('hidden');
+        }
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,761 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let&#39;s Coffee — Kamla Nagar, Delhi (Unofficial demo)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-beige': '#F3EDE2',
+        'espresso-brown': '#2B1D16',
+        'burnt-orange': '#B83B09',
+        'success': '#1F6E43',
+        'warning': '#9A5B13',
+        'error': '#BA1A1A',
+        'light-primary': '#2B1D16',
+        'light-on-primary': '#F3EDE2',
+        'light-accent': '#B83B09',
+        'light-on-accent': '#FFFFFF',
+        'light-surface': '#F3EDE2',
+        'light-on-surface': '#2B1D16',
+        'light-surface-dim': '#E8E2D7',
+        'light-on-surface-dim': '#2B1D16',
+        'light-surface-bright': '#FAF6EF',
+        'light-on-surface-bright': '#2B1D16',
+        'light-on-surface-muted': '#54433B',
+        'light-outline': '#D2C4BE',
+        'light-outline-strong': '#2B1D16',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .showcase-slide {
+      transition: opacity 550ms cubic-bezier(0.2, 0, 0, 1), transform 700ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .showcase-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .showcase-slide.is-inactive {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    @keyframes swissTextIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-swiss-in {
+      animation: swissTextIn 350ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @keyframes swissTrackSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-swiss-marquee {
+      display: flex;
+      width: max-content;
+      animation: swissTrackSlide 22s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .showcase-slide, .animate-swiss-in, .animate-swiss-marquee {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-accent selection:text-light-on-accent pb-16 lg:pb-0"><div style="background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px">Unofficial demo. Bookings, orders and calls go to the designer, not the cafe. Prices and timings are samples.</div>
+
+  <div class="min-h-[884px] lg:grid lg:grid-cols-2" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- LEFT COLUMN: Fixed Coffee Photo on Desktop, Top Stack on Mobile -->
+    <aside class="relative bg-light-surface-dim border-b lg:border-b-0 lg:border-r border-light-outline-strong lg:sticky lg:top-0 lg:self-start lg:min-h-[884px] lg:max-h-[884px] flex flex-col" data-stitch-vh="lg:min-h-[884px]===lg:min-h-screen|||lg:max-h-[884px]===lg:max-h-screen">
+      <!-- Mobile-only Top Header inside stack; Desktop shows compact bar in right column -->
+      <header class="lg:hidden flex items-center justify-between gap-gutter-sm px-page-margin py-gutter-md bg-light-surface border-b border-light-outline-strong">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight">Let&#39;s Coffee</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted border border-light-outline-strong px-gutter-sm py-gutter-xs rounded-none">Unofficial demo</span>
+      </header>
+
+      <div class="relative w-full flex-1 flex flex-col overflow-hidden">
+        <!-- Animated Layered Photo Stage -->
+        <div class="relative w-full aspect-[4/3] lg:aspect-auto lg:flex-1 overflow-hidden bg-light-surface-dim">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgAXmII3ZxvqJLax7E3jVFFLjiPGNOflgVXIg1O0iO4N3n24prSXA4EVSvLcJCfz72Qa3hv1x9rprAyBVc0sybF7gI_euPuOFs1iJft28_dL0dCLFgwkt_6M-5nVb94bahETAulQ-k4K_nwt-31YePvawx5mWW2kx62XSUt8lMxAarHdJp_9eEfTjdlcI2YQWa9nY_sueUFrGxXBT6W7pEnTK-uTGUSgINqIZN31GXem8J_m8" alt="Espresso cup and pour-over carafe on a warm beige table at Let&#39;s Coffee" data-showcase-slide="0" class="showcase-slide is-active absolute inset-0 w-full h-full object-cover block rounded-none">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAR3QyRVnFDxN29z7IJG-T_6q1RdSEgSx4a384y7UOjy_lYxul3uF_VmVmZhFYELeU5KkgQ7NAD6Qe44fEHLPRE-jaMW0sh1QvdgkWqS7yOYmii172b4qwJ73o88buOs1kYXNpKdkyafl0Rk72F_ZmnrBs0FVJhRrkJhXRdcmLOxMaiZAkfJIXLD9RhjzCRDL9OqHJF0TpCURaKOiRo1wKukCgGH7rqftobhm1kqfJkLh-sFJI6uDlhSmgcWkA" alt="Two tall glasses of iced black coffee and iced latte on a stone counter" data-showcase-slide="1" class="showcase-slide is-inactive absolute inset-0 w-full h-full object-cover block rounded-none">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2RYW9jLVIajMJYDOPUOuWpdkC9thOapyZPOdfh8RRl2y7AMIIxnAkaQTuDpo6gzRDkpdBVFtW01rrfljLFm87NuHUm6AjD7g0tkOEsJYzELjzBVvtSlsDAERR1mnYflwNcka2Udb6ctjfRLg3c0N5aIxzhH2w7M-lgOSZtr3CZ6p64xBlo4Ivpca05HTrJy1D88j-PT76Dn9Wn5LXeWcnxv4JN3nqq1kJw1G-h3B8XHWubM-_XjazlQ4" alt="Minimalist coffee bar interior with warm beige walls and espresso wood counter" data-showcase-slide="2" class="showcase-slide is-inactive absolute inset-0 w-full h-full object-cover block rounded-none">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8c2vGlgvtlm54qbLwZkDrj7iTpZxMR_0_8nIL8fMlhUskdi0xZaIUhdHTXUK8nUel9NgLbwNQI1HwnMmc1m3Lgnd3u7Fz4q81AN4x0KJXjRRl5vv-QH9OPMMWQKgs4MrdDM8jUHkNcc0ImX_SmMUCMhGZDz6g-HuQHGzG-HqMI76bZB37T2LEIjNMuHGubqqN71VSpFJ0vSxrd3QrXqTUGaaJ9QqWnZz2XZeoz3qREjI7v3l5Q2NdC5460NI" alt="Wooden cafe table with an open notebook and ceramic coffee mug" data-showcase-slide="3" class="showcase-slide is-inactive absolute inset-0 w-full h-full object-cover block rounded-none">
+
+          <!-- Subtle Swiss Marquee Strip -->
+          <div class="absolute top-0 inset-x-0 bg-light-surface border-b border-light-outline-strong py-gutter-xs overflow-hidden pointer-events-none">
+            <div class="animate-swiss-marquee font-mono text-mono-sm text-light-on-surface-muted uppercase whitespace-nowrap">
+              <span class="px-gutter-md" data-showcase-marquee>01 / Hot Espresso &amp; Pour-Over · 35UB Kamla Nagar ·</span>
+              <span class="px-gutter-md" aria-hidden="true" data-showcase-marquee-dup>01 / Hot Espresso &amp; Pour-Over · 35UB Kamla Nagar ·</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnail Switcher Bar (inspired by video switcher, styled Swiss minimal) -->
+        <div class="bg-light-surface border-t border-light-outline-strong px-page-margin lg:px-gutter-lg py-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span id="showcase-caption" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface animate-swiss-in">01 · Espresso &amp; Pour-Over</span>
+            <span id="showcase-sub" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">01 / 04</span>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-xs" role="tablist" aria-label="Featured cafe views">
+            <button type="button" role="tab" aria-selected="true" data-showcase-tab="0" class="relative aspect-[4/3] overflow-hidden border-2 border-light-accent rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-accent cursor-pointer transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgAXmII3ZxvqJLax7E3jVFFLjiPGNOflgVXIg1O0iO4N3n24prSXA4EVSvLcJCfz72Qa3hv1x9rprAyBVc0sybF7gI_euPuOFs1iJft28_dL0dCLFgwkt_6M-5nVb94bahETAulQ-k4K_nwt-31YePvawx5mWW2kx62XSUt8lMxAarHdJp_9eEfTjdlcI2YQWa9nY_sueUFrGxXBT6W7pEnTK-uTGUSgINqIZN31GXem8J_m8" alt="Espresso and pour-over" class="w-full h-full object-cover block rounded-none">
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-showcase-tab="1" class="relative aspect-[4/3] overflow-hidden border border-light-outline-strong opacity-75 hover:opacity-100 rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-accent cursor-pointer transition-opacity duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAR3QyRVnFDxN29z7IJG-T_6q1RdSEgSx4a384y7UOjy_lYxul3uF_VmVmZhFYELeU5KkgQ7NAD6Qe44fEHLPRE-jaMW0sh1QvdgkWqS7yOYmii172b4qwJ73o88buOs1kYXNpKdkyafl0Rk72F_ZmnrBs0FVJhRrkJhXRdcmLOxMaiZAkfJIXLD9RhjzCRDL9OqHJF0TpCURaKOiRo1wKukCgGH7rqftobhm1kqfJkLh-sFJI6uDlhSmgcWkA" alt="Cold coffee pours" class="w-full h-full object-cover block rounded-none">
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-showcase-tab="2" class="relative aspect-[4/3] overflow-hidden border border-light-outline-strong opacity-75 hover:opacity-100 rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-accent cursor-pointer transition-opacity duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2RYW9jLVIajMJYDOPUOuWpdkC9thOapyZPOdfh8RRl2y7AMIIxnAkaQTuDpo6gzRDkpdBVFtW01rrfljLFm87NuHUm6AjD7g0tkOEsJYzELjzBVvtSlsDAERR1mnYflwNcka2Udb6ctjfRLg3c0N5aIxzhH2w7M-lgOSZtr3CZ6p64xBlo4Ivpca05HTrJy1D88j-PT76Dn9Wn5LXeWcnxv4JN3nqq1kJw1G-h3B8XHWubM-_XjazlQ4" alt="Ground floor counter" class="w-full h-full object-cover block rounded-none">
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-showcase-tab="3" class="relative aspect-[4/3] overflow-hidden border border-light-outline-strong opacity-75 hover:opacity-100 rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-accent cursor-pointer transition-opacity duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8c2vGlgvtlm54qbLwZkDrj7iTpZxMR_0_8nIL8fMlhUskdi0xZaIUhdHTXUK8nUel9NgLbwNQI1HwnMmc1m3Lgnd3u7Fz4q81AN4x0KJXjRRl5vv-QH9OPMMWQKgs4MrdDM8jUHkNcc0ImX_SmMUCMhGZDz6g-HuQHGzG-HqMI76bZB37T2LEIjNMuHGubqqN71VSpFJ0vSxrd3QrXqTUGaaJ9QqWnZz2XZeoz3qREjI7v3l5Q2NdC5460NI" alt="Study table setup" class="w-full h-full object-cover block rounded-none">
+            </button>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex items-center justify-between gap-gutter-md bg-light-surface border-t border-light-outline px-gutter-lg py-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">35UB, Jawahar Nagar, Kamla Nagar</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Delhi 110007</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: Scrolling Content -->
+    <main class="flex flex-col min-w-0">
+
+      <!-- Desktop Whisper-Quiet Top Bar -->
+      <header class="hidden lg:flex items-center justify-between gap-gutter-md px-gutter-xl py-gutter-md border-b border-light-outline-strong bg-light-surface sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Let&#39;s Coffee</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted border border-light-outline-strong px-gutter-sm py-gutter-xs rounded-none">Unofficial demo</span>
+        </div>
+        <nav aria-label="Page sections" class="flex items-center gap-gutter-lg">
+          <a href="#menu" class="font-label text-label-md text-light-on-surface hover:text-light-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Menu</span>
+          </a>
+          <a href="#study-hangout" class="font-label text-label-md text-light-on-surface hover:text-light-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Study</span>
+          </a>
+          <a href="#gallery" class="font-label text-label-md text-light-on-surface hover:text-light-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Gallery</span>
+          </a>
+          <a href="#visit" class="font-label text-label-md text-light-on-surface hover:text-light-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Visit</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- HERO INTRO -->
+      <section class="px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section border-b border-light-outline-strong flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent uppercase">Kamla Nagar · Delhi 110007</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Let&#39;s Coffee</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted max-w-prose text-pretty">Neighborhood coffee, cold brews, snacks, and quiet tables on the ground floor of 35UB, Jawahar Nagar.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm max-w-md">
+          <!-- COMPONENT: button-secondary -->
+          <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-between gap-gutter-sm bg-transparent text-light-on-surface font-label text-label-md px-gutter-lg py-gutter-md rounded-none border border-light-outline-strong hover:bg-light-primary hover:text-light-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">See menu</span>
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">south</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-between gap-gutter-sm bg-light-accent text-light-on-accent font-label text-label-md px-gutter-lg py-gutter-md rounded-none border border-light-accent hover:bg-light-primary hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-accent transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Book on WhatsApp</span>
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-muted">Phone</span>
+            <a href="tel:+919312655343" class="font-mono text-mono-sm text-light-on-surface hover:text-light-accent tabular-nums">
+              <span data-design-text-token="mono-sm">93126 55343 (demo)</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-muted">Timings</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">12 pm to 11 pm (sample)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 / MENU PRICE TABLE -->
+      <section id="menu" class="px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section border-b border-light-outline-strong flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-strong">
+          <div class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent">01</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Menu</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">*Sample prices</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+
+          <!-- Hot Coffee -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-light-outline-strong">
+                  <th scope="col" class="py-gutter-sm pr-gutter-md font-label text-label-sm uppercase text-light-on-surface">
+                    <span data-design-text-token="label-sm">Hot Coffee</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm pl-gutter-md text-right font-label text-label-sm uppercase text-light-on-surface-muted">
+                    <span data-design-text-token="label-sm">INR</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline">
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Espresso</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹90*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Americano</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹110*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cappuccino</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹140*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cafe Latte</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹150*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Flat White</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹160*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Mocha</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹170*</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Cold Coffee -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-light-outline-strong">
+                  <th scope="col" class="py-gutter-sm pr-gutter-md font-label text-label-sm uppercase text-light-on-surface">
+                    <span data-design-text-token="label-sm">Cold Coffee</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm pl-gutter-md text-right font-label text-label-sm uppercase text-light-on-surface-muted">
+                    <span data-design-text-token="label-sm">INR</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline">
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Iced Americano</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹110*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Iced Latte</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹160*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Classic Cold Coffee</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹140*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cold Brew</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹180*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Vietnamese Iced Coffee</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹190*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Espresso Tonic</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹90*</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Snacks -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-light-outline-strong">
+                  <th scope="col" class="py-gutter-sm pr-gutter-md font-label text-label-sm uppercase text-light-on-surface">
+                    <span data-design-text-token="label-sm">Snacks</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm pl-gutter-md text-right font-label text-label-sm uppercase text-light-on-surface-muted">
+                    <span data-design-text-token="label-sm">INR</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline">
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Grilled Cheese Sandwich</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹150*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pesto Paneer Panini</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹190*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Garlic Bread</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹120*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Peri Peri Fries</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹130*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Butter Croissant</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹110*</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Desserts -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-light-outline-strong">
+                  <th scope="col" class="py-gutter-sm pr-gutter-md font-label text-label-sm uppercase text-light-on-surface">
+                    <span data-design-text-token="label-sm">Desserts</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm pl-gutter-md text-right font-label text-label-sm uppercase text-light-on-surface-muted">
+                    <span data-design-text-token="label-sm">INR</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline">
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Walnut Brownie</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹130*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Baked Cheesecake</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹190*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Chocolate Truffle Slice</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹160*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Tiramisu Cup</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹180*</span></td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-sm pr-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cinnamon Tea Cake</span></td>
+                  <td class="py-gutter-sm pl-gutter-md text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">₹100*</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 02 / STUDY AND HANG OUT CHECKLIST -->
+      <section id="study-hangout" class="px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section border-b border-light-outline-strong bg-light-surface-dim flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-strong">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">02</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Study and hang out</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted shrink-0">Confirm with cafe</span>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted max-w-prose text-pretty">
+          Tick the items you need before heading over, then send the checklist on WhatsApp to confirm with the team at 93126 55343 (demo).
+        </p>
+
+        <!-- COMPONENT: checkbox-group -->
+        <fieldset id="study-checklist" data-component-id="checkbox-group" data-component-type="checkbox" data-component-variant="group" class="w-full border-t border-light-outline-strong">
+          <legend class="sr-only">Study and hang out checklist to confirm with the cafe</legend>
+
+          <label class="flex items-center justify-between gap-gutter-md py-gutter-sm border-b border-light-outline cursor-pointer">
+            <span class="flex items-center gap-gutter-md">
+              <input type="checkbox" name="study-items" value="Wi-Fi availability and speed" class="w-4 h-4 rounded-none border border-light-outline-strong bg-light-surface-bright text-light-accent focus:ring-0 focus:ring-offset-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Wi-Fi availability and speed</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Check</span>
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-md py-gutter-sm border-b border-light-outline cursor-pointer">
+            <span class="flex items-center gap-gutter-md">
+              <input type="checkbox" name="study-items" value="Power sockets near seating" class="w-4 h-4 rounded-none border border-light-outline-strong bg-light-surface-bright text-light-accent focus:ring-0 focus:ring-offset-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Power sockets near seating</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Check</span>
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-md py-gutter-sm border-b border-light-outline cursor-pointer">
+            <span class="flex items-center gap-gutter-md">
+              <input type="checkbox" name="study-items" value="Quiet hours for laptop work" class="w-4 h-4 rounded-none border border-light-outline-strong bg-light-surface-bright text-light-accent focus:ring-0 focus:ring-offset-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Quiet hours for laptop work</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Check</span>
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-md py-gutter-sm border-b border-light-outline cursor-pointer">
+            <span class="flex items-center gap-gutter-md">
+              <input type="checkbox" name="study-items" value="Group table seating for 4+ people" class="w-4 h-4 rounded-none border border-light-outline-strong bg-light-surface-bright text-light-accent focus:ring-0 focus:ring-offset-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Group table seating for 4+ people</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Check</span>
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-md py-gutter-sm border-b border-light-outline cursor-pointer">
+            <span class="flex items-center gap-gutter-md">
+              <input type="checkbox" name="study-items" value="Peak-hour minimum order or time limit" class="w-4 h-4 rounded-none border border-light-outline-strong bg-light-surface-bright text-light-accent focus:ring-0 focus:ring-offset-0">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Peak-hour minimum order or time limit</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Check</span>
+          </label>
+        </fieldset>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <span id="checklist-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">0 selected</span>
+          <a id="checklist-whatsapp-btn" href="https://wa.me/919312655343?text=Hi%20Let&#39;s%20Coffee%2C%20could%20you%20confirm%20a%20few%20study%20%26%20hang%20out%20details%3F" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm bg-light-surface text-light-on-surface font-label text-label-md px-gutter-lg py-gutter-sm rounded-none border border-light-outline-strong hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Confirm checklist on WhatsApp</span>
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 03 / GALLERY -->
+      <section id="gallery" class="px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section border-b border-light-outline-strong flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-strong">
+          <div class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent">03</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Gallery</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">03 frames</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <figure class="flex flex-col gap-gutter-xs border-b border-light-outline pb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2RYW9jLVIajMJYDOPUOuWpdkC9thOapyZPOdfh8RRl2y7AMIIxnAkaQTuDpo6gzRDkpdBVFtW01rrfljLFm87NuHUm6AjD7g0tkOEsJYzELjzBVvtSlsDAERR1mnYflwNcka2Udb6ctjfRLg3c0N5aIxzhH2w7M-lgOSZtr3CZ6p64xBlo4Ivpca05HTrJy1D88j-PT76Dn9Wn5LXeWcnxv4JN3nqq1kJw1G-h3B8XHWubM-_XjazlQ4" alt="Minimalist coffee bar interior with warm beige walls and espresso wood counter" class="w-full aspect-[4/3] object-cover block rounded-none border border-light-outline-strong">
+            <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">01 · Ground floor counter</figcaption>
+          </figure>
+
+          <figure class="flex flex-col gap-gutter-xs border-b border-light-outline pb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAR3QyRVnFDxN29z7IJG-T_6q1RdSEgSx4a384y7UOjy_lYxul3uF_VmVmZhFYELeU5KkgQ7NAD6Qe44fEHLPRE-jaMW0sh1QvdgkWqS7yOYmii172b4qwJ73o88buOs1kYXNpKdkyafl0Rk72F_ZmnrBs0FVJhRrkJhXRdcmLOxMaiZAkfJIXLD9RhjzCRDL9OqHJF0TpCURaKOiRo1wKukCgGH7rqftobhm1kqfJkLh-sFJI6uDlhSmgcWkA" alt="Two tall glasses of iced black coffee and iced latte on a stone counter" class="w-full aspect-[4/3] object-cover block rounded-none border border-light-outline-strong">
+            <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">02 · Cold coffee pours</figcaption>
+          </figure>
+
+          <figure class="flex flex-col gap-gutter-xs border-b border-light-outline pb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8c2vGlgvtlm54qbLwZkDrj7iTpZxMR_0_8nIL8fMlhUskdi0xZaIUhdHTXUK8nUel9NgLbwNQI1HwnMmc1m3Lgnd3u7Fz4q81AN4x0KJXjRRl5vv-QH9OPMMWQKgs4MrdDM8jUHkNcc0ImX_SmMUCMhGZDz6g-HuQHGzG-HqMI76bZB37T2LEIjNMuHGubqqN71VSpFJ0vSxrd3QrXqTUGaaJ9QqWnZz2XZeoz3qREjI7v3l5Q2NdC5460NI" alt="Wooden cafe table with an open notebook and ceramic coffee mug" class="w-full aspect-[4/3] object-cover block rounded-none border border-light-outline-strong">
+            <figcaption data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">03 · Study table setup</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 04 / VISIT & WHATSAPP RESERVATION -->
+      <section id="visit" class="px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section border-b border-light-outline-strong flex flex-col gap-gutter-xl">
+        <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-strong">
+          <div class="flex items-baseline gap-gutter-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent">04</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Visit &amp; Reserve</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted shrink-0">35UB</span>
+        </div>
+
+        <!-- Address, Timings, Maps, Phone -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pb-gutter-lg border-b border-light-outline">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-muted">Address</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Let&#39;s Coffee<br>
+              Ground Floor, 35UB, Jawahar Nagar,<br>
+              Kamla Nagar, Delhi 110007
+            </p>
+            <div class="pt-gutter-xs">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="https://maps.google.com/?q=Let&#39;s+Coffee+35UB+Jawahar+Nagar+Kamla+Nagar+Delhi+110007" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm bg-transparent text-light-on-surface font-label text-label-md px-gutter-md py-gutter-sm rounded-none border border-light-outline-strong hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">north_east</span>
+                <span data-design-text-token="label-md">Open in Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-muted">Timings</span>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted text-balance">12 pm to 11 pm (sample)</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-muted">Phone &amp; WhatsApp</span>
+              <a href="tel:+919312655343" class="font-mono text-mono-sm text-light-on-surface hover:text-light-accent tabular-nums">
+                <span data-design-text-token="mono-sm">93126 55343 (demo)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Reservation Form -->
+        <div id="reserve" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">WhatsApp Reservation</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+              Send your table request directly to 93126 55343 (demo) on WhatsApp.
+            </p>
+          </div>
+
+          <form id="whatsapp-reservation-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Name</span>
+              <input id="res-name" type="text" required placeholder="Your name" class="w-full bg-light-surface-bright text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-md px-gutter-md py-gutter-sm rounded-none border border-light-outline-strong focus:border-light-accent focus:ring-0 focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Guests</span>
+              <input id="res-guests" type="number" min="1" max="20" value="2" required class="w-full bg-light-surface-bright text-light-on-surface font-mono text-mono-sm tabular-nums px-gutter-md py-gutter-sm rounded-none border border-light-outline-strong focus:border-light-accent focus:ring-0 focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Date &amp; Time</span>
+              <input id="res-time" type="text" required placeholder="Today, 4:30 PM" class="w-full bg-light-surface-bright text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-md px-gutter-md py-gutter-sm rounded-none border border-light-outline-strong focus:border-light-accent focus:ring-0 focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Note (optional)</span>
+              <input id="res-note" type="text" placeholder="Quiet table / power socket" class="w-full bg-light-surface-bright text-light-on-surface placeholder:text-light-on-surface-muted font-body text-body-md px-gutter-md py-gutter-sm rounded-none border border-light-outline-strong focus:border-light-accent focus:ring-0 focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-accent text-light-on-accent font-label text-label-md px-gutter-lg py-gutter-md rounded-none border border-light-accent hover:bg-light-primary hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-accent transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-md">Book on WhatsApp</span>
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">north_east</span>
+              </button>
+              <span id="reservation-preview" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted" hidden></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="px-page-margin lg:px-gutter-xl py-gutter-lg bg-light-surface-dim flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Let&#39;s Coffee</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">· Unofficial demo</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+          *Sample prices and timings. Confirm directly with the cafe.
+        </span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- FIXED MOBILE BOTTOM BAR: WhatsApp / Call / Directions -->
+  <nav aria-label="Quick actions" class="lg:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-3 bg-light-surface border-t border-light-outline-strong divide-x divide-light-outline-strong">
+    <a href="https://wa.me/919312655343?text=Hi%20Let&#39;s%20Coffee%2C%20I&#39;d%20like%20to%20book%20a%20table." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-gutter-xs py-gutter-md bg-light-accent text-light-on-accent font-label text-label-md">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+      <span data-design-text-token="label-md">WhatsApp</span>
+    </a>
+    <a href="tel:+919312655343" class="flex items-center justify-center gap-gutter-xs py-gutter-md bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-dim">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">call</span>
+      <span data-design-text-token="label-md">Call</span>
+    </a>
+    <a href="https://maps.google.com/?q=Let&#39;s+Coffee+35UB+Jawahar+Nagar+Kamla+Nagar+Delhi+110007" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-gutter-xs py-gutter-md bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-dim">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions</span>
+      <span data-design-text-token="label-md">Directions</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var checkboxes = document.querySelectorAll('#study-checklist input[type="checkbox"]');
+      var countEl = document.getElementById('checklist-count');
+      var checklistBtn = document.getElementById('checklist-whatsapp-btn');
+
+      function updateChecklist() {
+        var selected = [];
+        checkboxes.forEach(function (cb) {
+          var rowStatus = cb.closest('label').querySelector('span:last-child');
+          if (cb.checked) {
+            selected.push(cb.value);
+            if (rowStatus) {
+              rowStatus.textContent = 'Checked';
+              rowStatus.className = 'font-mono text-mono-sm text-light-accent';
+            }
+          } else {
+            if (rowStatus) {
+              rowStatus.textContent = 'Check';
+              rowStatus.className = 'font-mono text-mono-sm text-light-on-surface-muted';
+            }
+          }
+        });
+        countEl.textContent = selected.length + ' selected';
+        var msg = selected.length
+          ? "Hi Let's Coffee, could you confirm: " + selected.join(', ') + '?'
+          : "Hi Let's Coffee, could you confirm your study & hang out setup?";
+        checklistBtn.href = 'https://wa.me/919312655343?text=' + encodeURIComponent(msg);
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', updateChecklist);
+      });
+
+      var form = document.getElementById('whatsapp-reservation-form');
+      var preview = document.getElementById('reservation-preview');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('res-name').value.trim();
+          var guests = document.getElementById('res-guests').value.trim();
+          var time = document.getElementById('res-time').value.trim();
+          var note = document.getElementById('res-note').value.trim();
+          var msg = "Hi Let's Coffee, table request for " + guests + " (" + name + ") at " + time + (note ? ". Note: " + note : "");
+          var url = 'https://wa.me/919312655343?text=' + encodeURIComponent(msg);
+          preview.textContent = 'Ready for WhatsApp: ' + msg;
+          preview.hidden = false;
+          window.open(url, '_blank', 'noopener');
+        });
+      }
+      var showcaseItems = [
+        { title: '01 · Espresso & Pour-Over', marquee: '01 / Hot Espresso & Pour-Over · 35UB Kamla Nagar ·' },
+        { title: '02 · Cold Coffee Pours', marquee: '02 / Iced Latte & Cold Brew · 35UB Kamla Nagar ·' },
+        { title: '03 · Ground Floor Space', marquee: '03 / Ground Floor Counter · 35UB Kamla Nagar ·' },
+        { title: '04 · Study & Hang Out', marquee: '04 / Study Table Setup · 35UB Kamla Nagar ·' }
+      ];
+      var slides = document.querySelectorAll('[data-showcase-slide]');
+      var tabs = document.querySelectorAll('[data-showcase-tab]');
+      var captionEl = document.getElementById('showcase-caption');
+      var subEl = document.getElementById('showcase-sub');
+      var marqueeEl = document.querySelector('[data-showcase-marquee]');
+      var marqueeDupEl = document.querySelector('[data-showcase-marquee-dup]');
+      var currentIdx = 0;
+      var autoTimer = null;
+
+      function setShowcase(idx) {
+        currentIdx = idx;
+        slides.forEach(function (img, i) {
+          if (i === idx) {
+            img.classList.remove('is-inactive');
+            img.classList.add('is-active');
+          } else {
+            img.classList.remove('is-active');
+            img.classList.add('is-inactive');
+          }
+        });
+        tabs.forEach(function (tab, i) {
+          var active = i === idx;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            tab.classList.remove('border', 'border-light-outline-strong', 'opacity-75');
+            tab.classList.add('border-2', 'border-light-accent', 'opacity-100');
+          } else {
+            tab.classList.remove('border-2', 'border-light-accent', 'opacity-100');
+            tab.classList.add('border', 'border-light-outline-strong', 'opacity-75');
+          }
+        });
+        var item = showcaseItems[idx];
+        if (captionEl && item) {
+          captionEl.classList.remove('animate-swiss-in');
+          void captionEl.offsetWidth;
+          captionEl.textContent = item.title;
+          captionEl.classList.add('animate-swiss-in');
+        }
+        if (subEl) {
+          subEl.textContent = '0' + (idx + 1) + ' / 04';
+        }
+        if (marqueeEl && item) marqueeEl.textContent = item.marquee;
+        if (marqueeDupEl && item) marqueeDupEl.textContent = item.marquee;
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var idx = parseInt(tab.getAttribute('data-showcase-tab'), 10);
+          setShowcase(idx);
+          if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = setInterval(function () {
+              setShowcase((currentIdx + 1) % showcaseItems.length);
+            }, 4500);
+          }
+        });
+      });
+
+      if (slides.length > 0) {
+        autoTimer = setInterval(function () {
+          setShowcase((currentIdx + 1) % showcaseItems.length);
+        }, 4500);
+      }
+    })();
+  </script>
+
+
+</body></html>

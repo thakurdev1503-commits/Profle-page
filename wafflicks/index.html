@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wafflicks — Build Your Waffle | Kamla Nagar, Delhi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'butter-yellow': '#F7C948',
+        'chocolate-brown': '#4A2511',
+        'berry-red': '#D62839',
+        'whatsapp-green': '#128C7E',
+        'on-whatsapp-green': '#121212',
+        'light-primary': '#4A2511',
+        'light-on-primary': '#FFF8F3',
+        'light-primary-container': '#FFDBCB',
+        'light-on-primary-container': '#341100',
+        'light-secondary': '#B80927',
+        'light-on-secondary': '#FFEFEE',
+        'light-secondary-container': '#FFDAD8',
+        'light-on-secondary-container': '#680011',
+        'light-tertiary': '#725800',
+        'light-on-tertiary': '#FFF1D7',
+        'light-tertiary-container': '#F7C948',
+        'light-on-tertiary-container': '#3E2E00',
+        'light-error': '#B02500',
+        'light-on-error': '#FFEFEC',
+        'light-error-container': '#FFDAD2',
+        'light-on-error-container': '#520C00',
+        'light-background': '#FFF8F2',
+        'light-on-background': '#3B2B21',
+        'light-surface': '#FFF8F2',
+        'light-surface-dim': '#F1CDB8',
+        'light-surface-bright': '#FFFBF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFEDE4',
+        'light-surface-container': '#FFE3D3',
+        'light-surface-container-high': '#FDDCC9',
+        'light-surface-container-highest': '#F9D6C2',
+        'light-on-surface': '#3B2B21',
+        'light-surface-variant': '#F9D6C2',
+        'light-on-surface-variant': '#6B574B',
+        'light-outline': '#887266',
+        'light-outline-variant': '#D9C0B2',
+        'light-inverse-surface': '#27180F',
+        'light-inverse-on-surface': '#FFEDE4',
+        'light-inverse-primary': '#FFB692',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .waffle-grid-bg {
+      background-color: #FFF8F2;
+      background-image:
+        linear-gradient(to right, rgba(217, 192, 178, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 192, 178, 0.35) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .waffle-tile-pattern {
+      background-image:
+        linear-gradient(to right, rgba(74, 37, 17, 0.08) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(74, 37, 17, 0.08) 2px, transparent 2px);
+      background-size: 18px 18px;
+    }
+    .tactile-shadow {
+      box-shadow: 0 4px 0 #4A2511;
+    }
+    .tactile-shadow-sm {
+      box-shadow: 0 2px 0 #4A2511;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-butter-yellow selection:text-light-primary"><div style="background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px">Unofficial demo. Bookings, orders and calls go to the designer, not the cafe. Prices and timings are samples.</div>
+  <div class="min-h-[884px] flex flex-col waffle-grid-bg pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 bg-light-surface-bright border-b-2 border-light-primary">
+      <div class="max-w-md mx-auto px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="#builder" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-lg bg-butter-yellow border-2 border-light-primary tactile-shadow-sm flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">grid_view</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tracking-wide">Wafflicks</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-label text-label-sm">Unofficial demo</span>
+          <a href="#menu" data-design-text-token="label-sm" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Menu</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- HERO: Step-by-Step Waffle Builder -->
+      <section id="builder" class="max-w-md w-full mx-auto px-gutter-md pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <span data-design-text-token="label-sm" class="inline-flex self-center items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-butter-yellow text-light-on-tertiary-container border-2 border-light-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+            Kamla Nagar, Delhi
+          </span>
+          <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile sm:text-display-lg text-light-primary text-balance">
+            Build Your Waffle
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Pick your base, drizzle your sauce, add a crunch, and send it straight to our counter on WhatsApp.
+          </p>
+        </div>
+
+        <!-- Live Waffle Preview Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md tactile-shadow flex flex-col gap-gutter-md">
+          <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden border-2 border-light-primary bg-light-surface-container-low">
+            <img id="builder-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrABXEo8ZY5MDQq_QjvY_h9eDrbwINf1bnz0cUisyPARI45C57DkxfaiXrKkueliW6B_IMujbIjGI2H3KCb2OrSiy68ySYUIZvHIbPaxW9dLDtYygoEYd__zMyF_YaiBPh0twOO9938mF9svZlM2Cfl_ABbly65upQmbw75w4iYHGcYoiA_NraFmr5-WMBw3hTIwsiGhHhQWfKXTad4vw0JQClr_iWK7kBPFBRGt41jqWY0nCRE53EKXaYJ9Huw" alt="Custom built Belgian waffle with berry compote and fresh berries" class="w-full h-full object-cover transition-opacity duration-surface-enter ease-surface-enter">
+            <div class="absolute bottom-2 left-2 right-2 bg-light-surface-container-lowest border-2 border-light-primary rounded-md px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Your custom combo</span>
+                <span id="builder-summary-text" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Classic Golden + Berry Compote + Fresh Berries</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-butter-yellow text-light-on-tertiary-container border border-light-primary shrink-0">₹149*</span>
+            </div>
+          </div>
+
+          <!-- Step 1: Base -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">1. Choose Base</span>
+              <span id="selected-base-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Classic Golden</span>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Choose waffle base">
+              <button type="button" data-step="base" data-value="Classic Golden" data-img="https://lh3.googleusercontent.com/aida/ALJJyrABXEo8ZY5MDQq_QjvY_h9eDrbwINf1bnz0cUisyPARI45C57DkxfaiXrKkueliW6B_IMujbIjGI2H3KCb2OrSiy68ySYUIZvHIbPaxW9dLDtYygoEYd__zMyF_YaiBPh0twOO9938mF9svZlM2Cfl_ABbly65upQmbw75w4iYHGcYoiA_NraFmr5-WMBw3hTIwsiGhHhQWfKXTad4vw0JQClr_iWK7kBPFBRGt41jqWY0nCRE53EKXaYJ9Huw" aria-pressed="true" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary border-2 border-light-primary tactile-shadow-sm font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Classic Golden</span>
+              </button>
+              <button type="button" data-step="base" data-value="Dark Choco" data-img="https://lh3.googleusercontent.com/aida/ALJJyrAzgAMLBRENFg7pXUFPMpc5Uvk6isPDcX9XI4PXtNX4iGFIrHMr3oJFaEwNKAuw_DnGjAK0eBZ_8qILTDgUqq8TXdF9OGjptv3RHxYDztrAcrmkZH3uWJirUgnCtgUHUjffY0YpnqvlY3d-NiZYnL8qYtERrIgInNZMJCrLjVdNosWsrd6djxWtqExOIuwYxgHH20BdM9As4bs2JDQnzXTjXrEgq-IsvRQORMuJKGGy8zmz1FB1uyP0QxcCwcAthQ" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low text-light-primary border-2 border-light-primary font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Dark Choco</span>
+              </button>
+              <button type="button" data-step="base" data-value="Red Velvet" data-img="https://lh3.googleusercontent.com/aida/ALJJyrCYQWff63O1V4URuCPu-nYwZyu4cr9845dl_RvrPGWwnWx62thw1YdpjIgkZYgjWF3RH666xZtf5MXsMNzlkVuDr1mBqguse1h4BIJUoK_PC-Mn2Zmej61voftE_A2JcoANNMyUkgpFjQkI5jbx2hKEv24yodg6EYSUGArTQxYtYrgDslxt43EayfGDwYEhJm5QodzQ1GFlW4HbXfaJDABFQyAJSfJq7Q9P3OW2hOBMBkREU9Kz4AdZPxC--aq0AOI" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low text-light-primary border-2 border-light-primary font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Red Velvet</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Sauce -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">2. Drizzle Sauce</span>
+              <span id="selected-sauce-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Berry Compote</span>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Choose waffle sauce">
+              <button type="button" data-step="sauce" data-value="Berry Compote" data-img="https://lh3.googleusercontent.com/aida/ALJJyrABXEo8ZY5MDQq_QjvY_h9eDrbwINf1bnz0cUisyPARI45C57DkxfaiXrKkueliW6B_IMujbIjGI2H3KCb2OrSiy68ySYUIZvHIbPaxW9dLDtYygoEYd__zMyF_YaiBPh0twOO9938mF9svZlM2Cfl_ABbly65upQmbw75w4iYHGcYoiA_NraFmr5-WMBw3hTIwsiGhHhQWfKXTad4vw0JQClr_iWK7kBPFBRGt41jqWY0nCRE53EKXaYJ9Huw" aria-pressed="true" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary border-2 border-light-primary tactile-shadow-sm font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Berry Compote</span>
+              </button>
+              <button type="button" data-step="sauce" data-value="Milk Chocolate" data-img="https://lh3.googleusercontent.com/aida/ALJJyrAzgAMLBRENFg7pXUFPMpc5Uvk6isPDcX9XI4PXtNX4iGFIrHMr3oJFaEwNKAuw_DnGjAK0eBZ_8qILTDgUqq8TXdF9OGjptv3RHxYDztrAcrmkZH3uWJirUgnCtgUHUjffY0YpnqvlY3d-NiZYnL8qYtERrIgInNZMJCrLjVdNosWsrd6djxWtqExOIuwYxgHH20BdM9As4bs2JDQnzXTjXrEgq-IsvRQORMuJKGGy8zmz1FB1uyP0QxcCwcAthQ" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low text-light-primary border-2 border-light-primary font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Milk Chocolate</span>
+              </button>
+              <button type="button" data-step="sauce" data-value="Caramel Butter" data-img="https://lh3.googleusercontent.com/aida/ALJJyrCYQWff63O1V4URuCPu-nYwZyu4cr9845dl_RvrPGWwnWx62thw1YdpjIgkZYgjWF3RH666xZtf5MXsMNzlkVuDr1mBqguse1h4BIJUoK_PC-Mn2Zmej61voftE_A2JcoANNMyUkgpFjQkI5jbx2hKEv24yodg6EYSUGArTQxYtYrgDslxt43EayfGDwYEhJm5QodzQ1GFlW4HbXfaJDABFQyAJSfJq7Q9P3OW2hOBMBkREU9Kz4AdZPxC--aq0AOI" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low text-light-primary border-2 border-light-primary font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Caramel Butter</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Topping -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">3. Add Topping</span>
+              <span id="selected-topping-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Fresh Berries</span>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Choose waffle topping">
+              <button type="button" data-step="topping" data-value="Fresh Berries" data-img="https://lh3.googleusercontent.com/aida/ALJJyrABXEo8ZY5MDQq_QjvY_h9eDrbwINf1bnz0cUisyPARI45C57DkxfaiXrKkueliW6B_IMujbIjGI2H3KCb2OrSiy68ySYUIZvHIbPaxW9dLDtYygoEYd__zMyF_YaiBPh0twOO9938mF9svZlM2Cfl_ABbly65upQmbw75w4iYHGcYoiA_NraFmr5-WMBw3hTIwsiGhHhQWfKXTad4vw0JQClr_iWK7kBPFBRGt41jqWY0nCRE53EKXaYJ9Huw" aria-pressed="true" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary border-2 border-light-primary tactile-shadow-sm font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Fresh Berries</span>
+              </button>
+              <button type="button" data-step="topping" data-value="Choco Chips" data-img="https://lh3.googleusercontent.com/aida/ALJJyrAzgAMLBRENFg7pXUFPMpc5Uvk6isPDcX9XI4PXtNX4iGFIrHMr3oJFaEwNKAuw_DnGjAK0eBZ_8qILTDgUqq8TXdF9OGjptv3RHxYDztrAcrmkZH3uWJirUgnCtgUHUjffY0YpnqvlY3d-NiZYnL8qYtERrIgInNZMJCrLjVdNosWsrd6djxWtqExOIuwYxgHH20BdM9As4bs2JDQnzXTjXrEgq-IsvRQORMuJKGGy8zmz1FB1uyP0QxcCwcAthQ" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low text-light-primary border-2 border-light-primary font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Choco Chips</span>
+              </button>
+              <button type="button" data-step="topping" data-value="Cookie Crumble" data-img="https://lh3.googleusercontent.com/aida/ALJJyrCYQWff63O1V4URuCPu-nYwZyu4cr9845dl_RvrPGWwnWx62thw1YdpjIgkZYgjWF3RH666xZtf5MXsMNzlkVuDr1mBqguse1h4BIJUoK_PC-Mn2Zmej61voftE_A2JcoANNMyUkgpFjQkI5jbx2hKEv24yodg6EYSUGArTQxYtYrgDslxt43EayfGDwYEhJm5QodzQ1GFlW4HbXfaJDABFQyAJSfJq7Q9P3OW2hOBMBkREU9Kz4AdZPxC--aq0AOI" aria-pressed="false" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="builder-chip px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low text-light-primary border-2 border-light-primary font-label text-label-sm text-center">
+                <span data-design-text-token="label-sm">Cookie Crumble</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary WhatsApp CTA for Built Waffle -->
+          <div class="pt-gutter-xs flex flex-col gap-gutter-sm">
+            <a id="hero-whatsapp-link" href="https://wa.me/919312655343?text=Hi%20Wafflicks!%20I%27d%20like%20to%20order%20a%20custom%20waffle:%20Classic%20Golden%20%2B%20Berry%20Compote%20%2B%20Fresh%20Berries." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-butter-yellow text-light-on-tertiary-container font-label text-label-lg border-2 border-light-primary tactile-shadow transition-transform duration-state-change ease-state-change active:translate-y-0.5">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">Send Waffle on WhatsApp</span>
+            </a>
+            <a href="#order-form" data-design-text-token="label-sm" class="text-center font-label text-label-sm text-light-primary underline">
+              Add your name &amp; pickup time below
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Chocolate Drip Divider -->
+      <div class="w-full overflow-hidden leading-none bg-light-primary text-light-surface" aria-hidden="true">
+        <svg viewBox="0 0 390 44" class="w-full h-10 block fill-current" preserveAspectRatio="none">
+          <path d="M0,0 L390,0 L390,14 C372,14 366,36 350,36 C334,36 328,16 310,16 C292,16 286,42 268,42 C250,42 244,18 225,18 C206,18 200,34 184,34 C168,34 162,14 144,14 C126,14 120,40 102,40 C84,40 78,18 60,18 C42,18 36,34 20,34 C8,34 4,22 0,18 Z"></path>
+        </svg>
+      </div>
+
+      <!-- MENU: Waffle-Square Grid -->
+      <section id="menu" class="bg-light-primary text-light-on-primary py-gutter-xl">
+        <div class="max-w-md mx-auto px-gutter-md flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-butter-yellow">
+              Waffle-Square Menu
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">
+              Tap a square to peek inside our Kamla Nagar menu.
+            </p>
+          </div>
+
+          <!-- 2x2 Waffle-Square Grid -->
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <button type="button" data-category="waffles" aria-pressed="true" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="menu-tile aspect-square rounded-lg bg-butter-yellow text-light-on-tertiary-container border-2 border-light-surface-container-lowest p-gutter-md waffle-tile-pattern flex flex-col justify-between text-left transition-transform duration-state-change ease-state-change active:translate-y-0.5">
+              <span class="w-10 h-10 rounded-md bg-light-primary text-butter-yellow flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bakery_dining</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Waffles</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-tertiary-container">From ₹119*</span>
+              </div>
+            </button>
+
+            <button type="button" data-category="toppings" aria-pressed="false" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="menu-tile aspect-square rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-butter-yellow p-gutter-md waffle-tile-pattern flex flex-col justify-between text-left transition-transform duration-state-change ease-state-change active:translate-y-0.5">
+              <span class="w-10 h-10 rounded-md bg-light-secondary text-light-on-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">icecream</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Toppings</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">Add-ons ₹30*</span>
+              </div>
+            </button>
+
+            <button type="button" data-category="coffee" aria-pressed="false" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="menu-tile aspect-square rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-butter-yellow p-gutter-md waffle-tile-pattern flex flex-col justify-between text-left transition-transform duration-state-change ease-state-change active:translate-y-0.5">
+              <span class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_cafe</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Coffee</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">Hot &amp; Iced ₹99*</span>
+              </div>
+            </button>
+
+            <button type="button" data-category="shakes" aria-pressed="false" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="menu-tile aspect-square rounded-lg bg-light-secondary text-light-on-secondary border-2 border-light-surface-container-lowest p-gutter-md waffle-tile-pattern flex flex-col justify-between text-left transition-transform duration-state-change ease-state-change active:translate-y-0.5">
+              <span class="w-10 h-10 rounded-md bg-butter-yellow text-light-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_bar</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-secondary">Shakes</h3>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-secondary">Thick ₹149*</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Active Category Menu List -->
+          <div id="menu-detail-box" class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border-2 border-butter-yellow p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+              <h3 id="menu-detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Waffles</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Freshly pressed</span>
+            </div>
+            <ul id="menu-detail-list" class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Classic Butter &amp; Maple</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">₹119*</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Belgian Triple Chocolate</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">₹169*</span>
+              </li>
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Berry Red Velvet Crunch</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">₹179*</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Butter Yellow Drip Divider -->
+      <div class="w-full overflow-hidden leading-none bg-butter-yellow text-light-primary" aria-hidden="true">
+        <svg viewBox="0 0 390 44" class="w-full h-10 block fill-current" preserveAspectRatio="none">
+          <path d="M0,0 L390,0 L390,16 C370,16 364,38 346,38 C328,38 322,12 304,12 C286,12 280,36 262,36 C244,36 238,14 220,14 C202,14 196,40 178,40 C160,40 154,16 136,16 C118,16 112,34 94,34 C76,34 70,14 52,14 C34,14 28,38 12,38 C4,38 2,26 0,20 Z"></path>
+        </svg>
+      </div>
+
+      <!-- GALLERY -->
+      <section id="gallery" class="bg-butter-yellow text-light-on-tertiary-container py-gutter-xl">
+        <div class="max-w-md mx-auto px-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-primary">
+              Fresh Off The Iron
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-tertiary-container">
+              Crisp edges, warm drips, and chilled shakes made to order.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <figure class="col-span-2 rounded-lg overflow-hidden border-2 border-light-primary tactile-shadow bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYQWff63O1V4URuCPu-nYwZyu4cr9845dl_RvrPGWwnWx62thw1YdpjIgkZYgjWF3RH666xZtf5MXsMNzlkVuDr1mBqguse1h4BIJUoK_PC-Mn2Zmej61voftE_A2JcoANNMyUkgpFjQkI5jbx2hKEv24yodg6EYSUGArTQxYtYrgDslxt43EayfGDwYEhJm5QodzQ1GFlW4HbXfaJDABFQyAJSfJq7Q9P3OW2hOBMBkREU9Kz4AdZPxC--aq0AOI" alt="Platter of golden and chocolate waffles with berry and caramel dips" class="w-full h-48 object-cover">
+            </figure>
+            <figure class="rounded-lg overflow-hidden border-2 border-light-primary tactile-shadow-sm bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2xpnZJau9IpjbFO3mkGAWtAVqnSbiI5v96sfqc0JOthUzvUudqHlumChAJhb9D5MFyL1S2K9XajN3IkCNe1QfYv88sfii6q1cBZV12TQIIU5GAuWtBN1MDg5dlZMytgzJ77XChJS-gED2RUO-6vqNcqLb7SaNjpSWzu6dRjUjua0U4OsYhEyciyB2WV07ngHBPNpc3fv8ZkZjfHwKfyCRkTfhSX7AlyvOktt7Euu9QRUvEIrKw3hJUEO8Vx4" alt="Iced cold coffee and thick Belgian chocolate shake" class="w-full aspect-square object-cover">
+            </figure>
+            <figure class="rounded-lg overflow-hidden border-2 border-light-primary tactile-shadow-sm bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzgAMLBRENFg7pXUFPMpc5Uvk6isPDcX9XI4PXtNX4iGFIrHMr3oJFaEwNKAuw_DnGjAK0eBZ_8qILTDgUqq8TXdF9OGjptv3RHxYDztrAcrmkZH3uWJirUgnCtgUHUjffY0YpnqvlY3d-NiZYnL8qYtERrIgInNZMJCrLjVdNosWsrd6djxWtqExOIuwYxgHH20BdM9As4bs2JDQnzXTjXrEgq-IsvRQORMuJKGGy8zmz1FB1uyP0QxcCwcAthQ" alt="Dark chocolate waffle with ganache and toasted almonds" class="w-full aspect-square object-cover">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Berry Red Drip Divider -->
+      <div class="w-full overflow-hidden leading-none bg-light-surface text-butter-yellow" aria-hidden="true">
+        <svg viewBox="0 0 390 44" class="w-full h-10 block fill-current" preserveAspectRatio="none">
+          <path d="M0,0 L390,0 L390,14 C372,14 366,34 348,34 C330,34 324,14 306,14 C288,14 282,40 264,40 C246,40 240,16 222,16 C204,16 198,36 180,36 C162,36 156,12 138,12 C120,12 114,38 96,38 C78,38 72,16 54,16 C36,16 30,34 14,34 C6,34 2,24 0,18 Z"></path>
+        </svg>
+      </div>
+
+      <!-- ORDER FORM -->
+      <section id="order-form" class="max-w-md w-full mx-auto px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-primary">
+            Pickup Order Form
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Lock in your custom waffle for quick pickup at Kamla Nagar.
+          </p>
+        </div>
+
+        <form id="waffle-order-form" class="rounded-xl bg-light-surface-container-lowest border-2 border-light-primary p-gutter-md tactile-shadow flex flex-col gap-gutter-md">
+          <!-- Selected Waffle Summary -->
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Built waffle</span>
+              <span id="form-waffle-summary" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Classic Golden + Berry Compote + Fresh Berries</span>
+            </div>
+            <a href="#builder" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary underline shrink-0">Edit</a>
+          </div>
+
+          <!-- Name -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Your name</span>
+            <input id="order-name" type="text" required placeholder="e.g. Riya Verma" class="w-full rounded bg-light-surface-container-lowest border-2 border-light-primary px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-0">
+          </label>
+
+          <!-- Quantity & Pickup Time -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label data-component-id="input-field-number" data-component-type="input-field" data-component-variant="number" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Quantity</span>
+              <input id="order-qty" type="number" min="1" max="20" value="1" required class="w-full rounded bg-light-surface-container-lowest border-2 border-light-primary px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0 tabular-nums">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Pickup time</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-2.5 text-light-on-surface-variant pointer-events-none flex items-center">
+                  <span class="material-symbols-outlined text-title-md">schedule</span>
+                </span>
+                <input id="order-time" type="text" required placeholder="e.g. 6:30 PM" class="w-full rounded bg-light-surface-container-lowest border-2 border-light-primary pl-9 pr-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-0">
+              </div>
+            </label>
+          </div>
+
+          <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg border-2 border-light-primary tactile-shadow transition-transform duration-state-change ease-state-change active:translate-y-0.5">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Order via WhatsApp</span>
+          </button>
+
+          <p id="form-status" class="hidden text-center font-label text-label-sm text-light-primary bg-butter-yellow rounded-md p-gutter-sm border border-light-primary" role="status"></p>
+        </form>
+      </section>
+
+      <!-- ADDRESS, TIMINGS & MAPS -->
+      <section id="visit" class="max-w-md w-full mx-auto px-gutter-md pb-gutter-xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-low border-2 border-light-primary p-gutter-md tactile-shadow flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Visit Wafflicks</h2>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-butter-yellow text-light-on-tertiary-container border border-light-primary font-label text-label-sm">Kamla Nagar</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">location_on</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                100-UB, Jawahar Nagar, Kamla Nagar, Delhi 110007
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">schedule</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                Timings: 12 pm to 11 pm (sample)
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">call</span>
+              <a href="tel:+919312655343" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary underline tabular-nums">
+                93126 55343 (demo)
+              </a>
+            </div>
+          </div>
+
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Wafflicks+100-UB+Jawahar+Nagar+Kamla+Nagar+Delhi+110007" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-butter-yellow text-light-on-tertiary-container font-label text-label-sm border-2 border-light-primary tactile-shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+              <span data-design-text-token="label-sm">Open in Maps</span>
+            </a>
+            <a href="tel:+919312655343" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm border-2 border-light-primary tactile-shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              <span data-design-text-token="label-sm">Call Counter</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-md w-full mx-auto px-gutter-md pb-gutter-lg text-center flex flex-col gap-gutter-xs">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+        Wafflicks • 100-UB, Jawahar Nagar, Kamla Nagar, Delhi 110007
+      </p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">
+        Unofficial demo • *Prices and timings are samples
+      </p>
+    </footer>
+
+    <!-- Fixed Mobile Action Bar: WhatsApp / Call / Directions -->
+    <nav aria-label="Quick contact bar" class="fixed bottom-0 left-0 right-0 z-50 bg-light-primary border-t-2 border-butter-yellow">
+      <div class="max-w-md mx-auto grid grid-cols-3 divide-x divide-light-outline">
+        <a id="bar-whatsapp-link" href="https://wa.me/919312655343?text=Hi%20Wafflicks!%20I%27d%20like%20to%20order%20a%20waffle." target="_blank" rel="noopener noreferrer" class="py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs text-butter-yellow">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">WhatsApp</span>
+        </a>
+        <a href="tel:+919312655343" class="py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs text-butter-yellow">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Call</span>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Wafflicks+100-UB+Jawahar+Nagar+Kamla+Nagar+Delhi+110007" target="_blank" rel="noopener noreferrer" class="py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs text-butter-yellow">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">directions</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Directions</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="46d5965806ea0791===https://lh3.googleusercontent.com/aida/ALJJyrABXEo8ZY5MDQq_QjvY_h9eDrbwINf1bnz0cUisyPARI45C57DkxfaiXrKkueliW6B_IMujbIjGI2H3KCb2OrSiy68ySYUIZvHIbPaxW9dLDtYygoEYd__zMyF_YaiBPh0twOO9938mF9svZlM2Cfl_ABbly65upQmbw75w4iYHGcYoiA_NraFmr5-WMBw3hTIwsiGhHhQWfKXTad4vw0JQClr_iWK7kBPFBRGt41jqWY0nCRE53EKXaYJ9Huw">
+    (function () {
+      const state = {
+        base: 'Classic Golden',
+        sauce: 'Berry Compote',
+        topping: 'Fresh Berries',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrABXEo8ZY5MDQq_QjvY_h9eDrbwINf1bnz0cUisyPARI45C57DkxfaiXrKkueliW6B_IMujbIjGI2H3KCb2OrSiy68ySYUIZvHIbPaxW9dLDtYygoEYd__zMyF_YaiBPh0twOO9938mF9svZlM2Cfl_ABbly65upQmbw75w4iYHGcYoiA_NraFmr5-WMBw3hTIwsiGhHhQWfKXTad4vw0JQClr_iWK7kBPFBRGt41jqWY0nCRE53EKXaYJ9Huw'
+      };
+
+      const previewImg = document.getElementById('builder-preview-img');
+      const summaryText = document.getElementById('builder-summary-text');
+      const formSummary = document.getElementById('form-waffle-summary');
+      const heroWaLink = document.getElementById('hero-whatsapp-link');
+      const barWaLink = document.getElementById('bar-whatsapp-link');
+
+      const stepLabels = {
+        base: document.getElementById('selected-base-label'),
+        sauce: document.getElementById('selected-sauce-label'),
+        topping: document.getElementById('selected-topping-label')
+      };
+
+      function updateBuilderUI() {
+        const combo = `${state.base} + ${state.sauce} + ${state.topping}`;
+        summaryText.textContent = combo;
+        formSummary.textContent = combo;
+        if (previewImg.getAttribute('src') !== state.img) {
+          previewImg.setAttribute('src', state.img);
+          previewImg.setAttribute('alt', `Custom built waffle: ${combo}`);
+        }
+        const msg = encodeURIComponent(`Hi Wafflicks! I'd like to order a custom waffle: ${combo}.`);
+        const waUrl = `https://wa.me/919312655343?text=${msg}`;
+        heroWaLink.setAttribute('href', waUrl);
+        barWaLink.setAttribute('href', waUrl);
+      }
+
+      document.querySelectorAll('.builder-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const step = btn.dataset.step;
+          const val = btn.dataset.value;
+          const img = btn.dataset.img;
+          state[step] = val;
+          if (img) state.img = img;
+          if (stepLabels[step]) stepLabels[step].textContent = val;
+
+          document.querySelectorAll(`.builder-chip[data-step="${step}"]`).forEach((sibling) => {
+            const isSelected = sibling === btn;
+            sibling.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            sibling.classList.toggle('bg-light-secondary', isSelected);
+            sibling.classList.toggle('text-light-on-secondary', isSelected);
+            sibling.classList.toggle('tactile-shadow-sm', isSelected);
+            sibling.classList.toggle('bg-light-surface-container-low', !isSelected);
+            sibling.classList.toggle('text-light-primary', !isSelected);
+          });
+
+          updateBuilderUI();
+        });
+      });
+
+      const menuData = {
+        waffles: {
+          title: 'Waffles',
+          items: [
+            ['Classic Butter & Maple', '₹119*'],
+            ['Belgian Triple Chocolate', '₹169*'],
+            ['Berry Red Velvet Crunch', '₹179*']
+          ]
+        },
+        toppings: {
+          title: 'Toppings',
+          items: [
+            ['Fresh Sliced Strawberries', '₹50*'],
+            ['Roasted Almonds & Choco Chips', '₹40*'],
+            ['Whipped Vanilla Cream', '₹30*']
+          ]
+        },
+        coffee: {
+          title: 'Coffee',
+          items: [
+            ['Classic Cold Coffee', '₹99*'],
+            ['Hazelnut Iced Latte', '₹139*'],
+            ['Hot Choco Mocha', '₹129*']
+          ]
+        },
+        shakes: {
+          title: 'Shakes',
+          items: [
+            ['Belgian Chocolate Shake', '₹169*'],
+            ['Strawberry Berry Shake', '₹149*'],
+            ['Oreo Waffle Crunch Shake', '₹179*']
+          ]
+        }
+      };
+
+      const menuTitle = document.getElementById('menu-detail-title');
+      const menuList = document.getElementById('menu-detail-list');
+
+      document.querySelectorAll('.menu-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const cat = tile.dataset.category;
+          const data = menuData[cat];
+          if (!data) return;
+          menuTitle.textContent = data.title;
+          menuList.innerHTML = data.items.map(([name, price]) => `
+            <li class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${name}</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">${price}</span>
+            </li>
+          `).join('');
+
+          document.querySelectorAll('.menu-tile').forEach((t) => {
+            t.setAttribute('aria-pressed', t === tile ? 'true' : 'false');
+          });
+        });
+      });
+
+      const orderForm = document.getElementById('waffle-order-form');
+      const formStatus = document.getElementById('form-status');
+      orderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('order-name').value.trim();
+        const qty = document.getElementById('order-qty').value;
+        const time = document.getElementById('order-time').value.trim();
+        const combo = `${state.base} + ${state.sauce} + ${state.topping}`;
+        const text = `Hi Wafflicks! Order from ${name}: ${qty}x Custom Waffle (${combo}). Pickup time: ${time}.`;
+        const url = `https://wa.me/919312655343?text=${encodeURIComponent(text)}`;
+        formStatus.textContent = `Ready for WhatsApp: ${qty}x ${combo} at ${time} for ${name}.`;
+        formStatus.classList.remove('hidden');
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
+
+
+</body></html>

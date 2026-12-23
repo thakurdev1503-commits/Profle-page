@@ -1,0 +1,733 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chai Churi — Vintage Chai Stall, Mukherjee Nagar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1B4332',
+        'on-primary': '#FBF5E9',
+        'primary-container': '#274E3D',
+        'on-primary-container': '#F4FFF6',
+        'secondary': '#B84A27',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFDBD1',
+        'on-secondary-container': '#5E1600',
+        'surface': '#FBF5E9',
+        'surface-container-low': '#F5ECDB',
+        'surface-container': '#EFE3CD',
+        'surface-container-high': '#E6D5B8',
+        'on-surface': '#1E1B18',
+        'on-surface-variant': '#4F463D',
+        'wood-board': '#3E2723',
+        'on-wood-board': '#FBF5E9',
+        'outline': '#8C7B6B',
+        'outline-variant': '#D6C7B2',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'warning': '#B26A00',
+        'on-warning': '#0F0F0F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Castoro Titling"', 'sans-serif'],
+        'headline': ['"Castoro Titling"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Sometype Mono"', 'sans-serif'],
+        'mono': ['"Sometype Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'steam-rise': '3200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'steam-rise': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'steam-rise': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro+Titling&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Subtle vintage paper fiber texture using pure CSS gradients */
+    .paper-texture {
+      background-image:
+        radial-gradient(rgba(30, 27, 24, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(184, 74, 39, 0.03) 1px, transparent 0);
+      background-size: 24px 24px, 17px 17px;
+      background-position: 0 0, 8px 11px;
+    }
+
+    /* Gentle animated steam wisps rising from the kulhad */
+    @keyframes steamRise {
+      0% {
+        transform: translateY(8px) scaleX(0.95);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.65;
+      }
+      70% {
+        transform: translateY(-18px) scaleX(1.08);
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-34px) scaleX(0.92);
+        opacity: 0;
+      }
+    }
+
+    .steam-wisp-1 {
+      animation: steamRise 3.2s ease-in-out infinite;
+    }
+    .steam-wisp-2 {
+      animation: steamRise 3.8s ease-in-out 0.9s infinite;
+    }
+    .steam-wisp-3 {
+      animation: steamRise 3.5s ease-in-out 1.7s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .steam-wisp-1,
+      .steam-wisp-2,
+      .steam-wisp-3 {
+        animation: none;
+        opacity: 0.45;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface paper-texture antialiased"><div style="background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px">Unofficial demo. Bookings, orders and calls go to the designer, not the cafe. Prices and timings are samples.</div>
+  <div class="min-h-[884px] flex flex-col max-w-lg mx-auto pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Emblem Bar & Unofficial Demo Stamp -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary border border-outline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-md text-primary leading-none" data-design-text-token="headline-md">Chai Churi</span>
+          <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mukherjee Nagar</span>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-dashed border-secondary bg-secondary-container text-on-secondary-container font-mono text-label-sm" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+        Unofficial demo
+      </span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-section px-page-margin pt-gutter-lg">
+
+      <!-- HERO: Framed in an arch with steaming kulhad -->
+      <section aria-labelledby="hero-title" class="flex flex-col items-center text-center gap-gutter-md">
+        <!-- Convex signboard header above arch -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="font-mono text-label-sm text-on-secondary-container tracking-widest uppercase" data-design-text-token="label-sm">
+            714 • Near KD Campus
+          </span>
+          <h1 id="hero-title" class="font-headline text-display-lg-mobile md:text-display-lg text-primary text-balance" data-design-text-token="display-lg-mobile">
+            Chai Churi
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            Hand-poured kulhad chai, Maggi, and hot snacks for late-evening study breaks in Mukherjee Nagar.
+          </p>
+        </div>
+
+        <!-- Arched Hero Frame with Gentle Animated Steam -->
+        <div class="relative w-full max-w-xs mx-auto pt-gutter-sm">
+          <div class="relative rounded-t-full rounded-b-lg border-4 border-primary bg-surface-container-low p-gutter-sm">
+            <div class="relative rounded-t-full rounded-b overflow-hidden border border-outline bg-wood-board">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBobbEjo75cHk_DjB4kS0R-NxYxXJZhOrbU00yz60L2qyEx7ldsV1Pwc3QQxI8i3PNJmeICGk8FNRxb5M18GoLUajGGr0tkXJTK1unUTQaCSOVKIDbJaobIR0z1jLmpHeuQ47MmgWanfiX4ZUBl6um6YVtjUuRCPyVANrs9PE3jRlkBIUrXV28CBhIYFtd-w25XaKohQ3hjfbcB40cxAKI3Ed55FcL0sqWELcKBu1K7nflB96cYnW2" alt="Steaming clay kulhad of masala chai on a wooden stall counter" class="w-full aspect-[3/4] object-cover">
+              <!-- Gentle Animated Steam Overlay -->
+              <div class="pointer-events-none absolute inset-x-0 top-6 flex justify-center" aria-hidden="true">
+                <svg width="120" height="72" viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path class="steam-wisp-1" style="transform-box: fill-box; transform-origin: center;" d="M38 64 C32 48, 44 36, 36 20 C31 10, 38 4, 38 4" stroke="#FBF5E9" stroke-width="2.5" stroke-linecap="round"></path>
+                  <path class="steam-wisp-2" style="transform-box: fill-box; transform-origin: center;" d="M60 66 C66 50, 54 34, 62 18 C66 9, 58 2, 58 2" stroke="#FBF5E9" stroke-width="3" stroke-linecap="round"></path>
+                  <path class="steam-wisp-3" style="transform-box: fill-box; transform-origin: center;" d="M82 62 C76 46, 88 34, 80 20 C76 12, 83 6, 83 6" stroke="#FBF5E9" stroke-width="2.2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seam-straddling vintage stamp -->
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline -mt-4 relative z-10">
+            <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">
+              Kulhad served hot • Delhi 110009
+            </span>
+          </div>
+        </div>
+
+        <!-- Primary Hero Actions -->
+        <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-primary -->
+          <a href="#order" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border-2 border-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Order on WhatsApp</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary text-on-secondary border-2 border-secondary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">See menu</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- MENU: Painted Wooden Signboard -->
+      <section id="menu" aria-labelledby="menu-title" class="flex flex-col gap-gutter-md">
+        <div class="bg-wood-board text-on-wood-board rounded-lg border-4 border-outline p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Signboard Header -->
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-secondary-container uppercase" data-design-text-token="label-sm">
+                Hand-painted board
+              </span>
+              <h2 id="menu-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-wood-board" data-design-text-token="headline-lg-mobile">
+                Stall Menu
+              </h2>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg-mobile text-secondary-container" aria-hidden="true">storefront</span>
+          </div>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+            <div role="tablist" aria-label="Menu categories" class="grid grid-cols-4 gap-gutter-xs">
+              <button role="tab" id="tab-chai" aria-selected="true" aria-controls="panel-chai" tabindex="0" class="menu-tab px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary font-body text-label-lg text-center transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Chai</span>
+              </button>
+              <button role="tab" id="tab-coffee" aria-selected="false" aria-controls="panel-coffee" tabindex="-1" class="menu-tab px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-body text-label-lg text-center transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Coffee</span>
+              </button>
+              <button role="tab" id="tab-maggi" aria-selected="false" aria-controls="panel-maggi" tabindex="-1" class="menu-tab px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-body text-label-lg text-center transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Maggi</span>
+              </button>
+              <button role="tab" id="tab-snacks" aria-selected="false" aria-controls="panel-snacks" tabindex="-1" class="menu-tab px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-body text-label-lg text-center transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Snacks</span>
+              </button>
+            </div>
+
+            <!-- Panel: Chai -->
+            <div role="tabpanel" id="panel-chai" aria-labelledby="tab-chai" tabindex="0" class="menu-panel flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm border-b border-outline border-dashed pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Kulhad Masala Chai</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Crushed ginger, cardamom &amp; Assam leaf</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹30*</span>
+                  <button type="button" data-pick-item="Kulhad Masala Chai" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm border-b border-outline border-dashed pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Adrak Elaichi Chai</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Extra fresh ginger, slow-simmered</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹30*</span>
+                  <button type="button" data-pick-item="Adrak Elaichi Chai" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Kesar Special Chai</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Saffron strands in thick milk tea</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹50*</span>
+                  <button type="button" data-pick-item="Kesar Special Chai" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: Coffee -->
+            <div role="tabpanel" id="panel-coffee" aria-labelledby="tab-coffee" tabindex="0" hidden class="menu-panel flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm border-b border-outline border-dashed pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Hot Desi Coffee</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Hand-beaten froth in a warm kulhad</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹50*</span>
+                  <button type="button" data-pick-item="Hot Desi Coffee" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm border-b border-outline border-dashed pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Black Study Coffee</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Strong brew for late-night revision</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹45*</span>
+                  <button type="button" data-pick-item="Black Study Coffee" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Cold Kulhad Coffee</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Chilled, blended &amp; cocoa-dusted</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹80*</span>
+                  <button type="button" data-pick-item="Cold Kulhad Coffee" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: Maggi -->
+            <div role="tabpanel" id="panel-maggi" aria-labelledby="tab-maggi" tabindex="0" hidden class="menu-panel flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm border-b border-outline border-dashed pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Classic Masala Maggi</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Steaming hot, extra masala tadka</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹50*</span>
+                  <button type="button" data-pick-item="Classic Masala Maggi" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm border-b border-outline border-dashed pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Vegetable Butter Maggi</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Onions, peas, tomato &amp; butter</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹70*</span>
+                  <button type="button" data-pick-item="Vegetable Butter Maggi" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Cheese Chilli Maggi</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Melted cheese with green chillies</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹90*</span>
+                  <button type="button" data-pick-item="Cheese Chilli Maggi" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: Snacks -->
+            <div role="tabpanel" id="panel-snacks" aria-labelledby="tab-snacks" tabindex="0" hidden class="menu-panel flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-sm border-b border-outline border-dashed pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Toasted Bun Maska</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Soft pav toasted with salted butter</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹40*</span>
+                  <button type="button" data-pick-item="Toasted Bun Maska" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm border-b border-outline border-dashed pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Punjabi Samosa</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Crisp pastry with mint &amp; tamarind chutney</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹20*</span>
+                  <button type="button" data-pick-item="Punjabi Samosa" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm pb-gutter-xs">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-wood-board" data-design-text-token="title-md">Bread Pakora</span>
+                  <span class="font-body text-body-md text-secondary-container" data-design-text-token="body-md">Stuffed spiced potato, golden fried</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <span class="font-mono text-mono-md text-on-wood-board tabular-nums" data-design-text-token="mono-md">₹30*</span>
+                  <button type="button" data-pick-item="Bread Pakora" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-label-sm">Order</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="font-mono text-label-sm text-secondary-container border-t border-outline pt-gutter-sm" data-design-text-token="label-sm">
+            *Prices are samples.
+          </p>
+        </div>
+      </section>
+
+      <!-- STANDOUT FEATURE: Study Break Corner for Students -->
+      <section aria-labelledby="study-title" class="flex flex-col gap-gutter-md">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container-low border-2 border-primary p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-on-secondary-container uppercase" data-design-text-token="label-sm">
+                For KD Campus &amp; Library Crowd
+              </span>
+              <h2 id="study-title" class="font-headline text-headline-lg-mobile text-primary" data-design-text-token="headline-lg-mobile">
+                Study Break Corner
+              </h2>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            </span>
+          </header>
+
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Between coaching batches or mock tests? Grab a quiet bench, keep your notes dry, and pick up a quick combo without waiting in line.
+          </p>
+
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <div class="rounded bg-surface border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">10-Min Batch Break</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">1 Kulhad Masala Chai + 1 Bun Maska — ₹65*</span>
+              </div>
+              <button type="button" data-pick-item="10-Min Batch Break (Chai + Bun Maska)" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary font-mono text-label-sm shrink-0">
+                Quick pick
+              </button>
+            </div>
+
+            <div class="rounded bg-surface border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Evening Revision Fuel</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">1 Classic Masala Maggi + 1 Black Study Coffee — ₹85*</span>
+              </div>
+              <button type="button" data-pick-item="Evening Revision Fuel (Maggi + Coffee)" class="pick-item-btn px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary font-mono text-label-sm shrink-0">
+                Quick pick
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- GALLERY: Arched Frames -->
+      <section aria-labelledby="gallery-title" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <span class="font-mono text-label-sm text-on-secondary-container uppercase" data-design-text-token="label-sm">
+            At the counter
+          </span>
+          <h2 id="gallery-title" class="font-headline text-headline-lg-mobile text-primary" data-design-text-token="headline-lg-mobile">
+            Stall Gallery
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <figure class="flex flex-col items-center gap-gutter-xs h-full">
+            <div class="w-full rounded-t-full rounded-b border-2 border-primary bg-surface-container-low p-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0qVGPcCb0AOs19SYpF5WGvEeWClFbnYWTidHunnkma7H6oaatS_wh1CyNZiqX2PfQTFbyJELFjU4ZIUlXT9lyTQobt4JvtTwl8dd4OVOMkGiwroqkkAX6SZHdqxMU2Hv3D6FCLdlqtDFyJn_dco3i5JkDLvud0dHvP1DzJPjYay1QJ5Fr2DsPCfjwTiYUVk4VcCoroa0FAQSfqd50PHzW_txGES__FQv1MhiOw0pxH07YWAnXVio_v-Q" alt="Brass kettle pouring hot masala chai into clay kulhads" class="w-full aspect-[3/4] object-cover rounded-t-full rounded-b-sm">
+            </div>
+            <figcaption class="font-mono text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">
+              Fresh pour
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col items-center gap-gutter-xs h-full">
+            <div class="w-full rounded-t-full rounded-b border-2 border-secondary bg-surface-container-low p-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJp3K2fD4v0ThKfWizvOVseOwVVfkDFMCCng1Y_NOlEYu39t4LklAbpF-KPFAtnlgkjxrhdBloUqQ2uT4g8tyUevTBLemEl2i17cT9t2kQRyUcuM_GnFnSoPtpKJyhBJr4pEgf7UkVN7XGnNNO0MirWn29Spj-n6gHMpX-ZnzhE7sXXAH7GumViPoqjhOGw1kZHQ9XOLmLdsjfm3uZ0rWsEQPf4hNVQ0JfIOivDMso4JXbn32HVWFKEkdvtA" alt="Steaming bowl of masala Maggi beside samosas and bun maska" class="w-full aspect-[3/4] object-cover rounded-t-full rounded-b-sm">
+            </div>
+            <figcaption class="font-mono text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">
+              Maggi &amp; bites
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col items-center gap-gutter-xs h-full">
+            <div class="w-full rounded-t-full rounded-b border-2 border-primary bg-surface-container-low p-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF8Qss551I3MjWao6xCUQfIVwSIPm_JexPRIIBMQE3dDmIPLdvSQpa3OQ3Y53VALJLxqv_RolTZPXw_jFIi_PLfgPqc2BMrJq5NWwgnj38BiNisXulaCB-Ua9X4HMjBfHf8CYTvkOUGJpe_G9WG-4Yn9ibsUY6YrC64sXWi1x2fTfm1qucGHD1zU5aI1rH-vZeypo5pscoHE923DsnCGFkkGWZeTlkAoeMnfnOdvuyDyimWWjNwhJ4Bkn7" alt="Student notebooks and clay kulhad on a quiet wooden bench" class="w-full aspect-[3/4] object-cover rounded-t-full rounded-b-sm">
+            </div>
+            <figcaption class="font-mono text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">
+              Study bench
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- VISIT: Old Ticket Stub -->
+      <section id="visit" aria-labelledby="visit-title" class="flex flex-col gap-gutter-md">
+        <article class="relative rounded-md bg-surface-container border-2 border-dashed border-outline p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Ticket Stub Header -->
+          <div class="flex items-center justify-between border-b border-dashed border-outline pb-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-on-secondary-container uppercase" data-design-text-token="label-sm">
+                Ticket No. 714-DL
+              </span>
+              <h2 id="visit-title" class="font-headline text-headline-lg-mobile text-primary" data-design-text-token="headline-lg-mobile">
+                Visit Chai Churi
+              </h2>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg-mobile text-primary" aria-hidden="true">confirmation_number</span>
+          </div>
+
+          <!-- Ticket Details -->
+          <dl class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <dt class="font-mono text-label-sm text-on-surface-variant w-20 shrink-0" data-design-text-token="label-sm">ADDRESS</dt>
+              <dd class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                714, near KD Campus, Mukherjee Nagar, Delhi 110009
+              </dd>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <dt class="font-mono text-label-sm text-on-surface-variant w-20 shrink-0" data-design-text-token="label-sm">TIMINGS</dt>
+              <dd class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">
+                12 pm to 11 pm (sample)
+              </dd>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <dt class="font-mono text-label-sm text-on-surface-variant w-20 shrink-0" data-design-text-token="label-sm">PHONE</dt>
+              <dd class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">
+                <a href="tel:+919312655343" class="underline">93126 55343 (demo)</a>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Ticket Stub Footer / Open in Maps -->
+          <div class="pt-gutter-sm border-t border-dashed border-outline flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+              ADMIT ONE • KULHAD
+            </span>
+            <!-- COMPONENT: button-tertiary -->
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=714+near+KD+Campus+Mukherjee+Nagar+Delhi+110009" target="_blank" rel="noopener noreferrer" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-low text-on-surface border border-outline font-body text-label-lg transition-colors duration-state-change hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-lg">Open in Maps</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- WHATSAPP ORDER FORM -->
+      <section id="order" aria-labelledby="order-title" class="flex flex-col gap-gutter-md">
+        <div class="rounded-md bg-surface-container-low border border-outline p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-on-secondary-container uppercase" data-design-text-token="label-sm">
+              Skip the batch-break rush
+            </span>
+            <h2 id="order-title" class="font-headline text-headline-lg-mobile text-primary" data-design-text-token="headline-lg-mobile">
+              WhatsApp Order
+            </h2>
+          </div>
+
+          <form id="whatsapp-order-form" class="flex flex-col gap-gutter-md">
+            <!-- Item select -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Item</span>
+              <select id="order-item" name="item" class="w-full rounded bg-surface border border-outline px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Kulhad Masala Chai">Kulhad Masala Chai — ₹30*</option>
+                <option value="Adrak Elaichi Chai">Adrak Elaichi Chai — ₹30*</option>
+                <option value="Kesar Special Chai">Kesar Special Chai — ₹50*</option>
+                <option value="Hot Desi Coffee">Hot Desi Coffee — ₹50*</option>
+                <option value="Black Study Coffee">Black Study Coffee — ₹45*</option>
+                <option value="Cold Kulhad Coffee">Cold Kulhad Coffee — ₹80*</option>
+                <option value="Classic Masala Maggi">Classic Masala Maggi — ₹50*</option>
+                <option value="Vegetable Butter Maggi">Vegetable Butter Maggi — ₹70*</option>
+                <option value="Cheese Chilli Maggi">Cheese Chilli Maggi — ₹90*</option>
+                <option value="Toasted Bun Maska">Toasted Bun Maska — ₹40*</option>
+                <option value="Punjabi Samosa">Punjabi Samosa — ₹20*</option>
+                <option value="Bread Pakora">Bread Pakora — ₹30*</option>
+                <option value="10-Min Batch Break (Chai + Bun Maska)">10-Min Batch Break (Chai + Bun Maska) — ₹65*</option>
+                <option value="Evening Revision Fuel (Maggi + Coffee)">Evening Revision Fuel (Maggi + Coffee) — ₹85*</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <!-- Quantity -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Quantity</span>
+                <input id="order-qty" name="quantity" type="number" min="1" max="20" value="2" class="w-full rounded bg-surface border border-outline px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <!-- Pickup time -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm text-on-surface" data-design-text-token="label-sm">Pickup time</span>
+                <input id="order-time" name="pickupTime" type="text" value="In 10 mins" placeholder="e.g. In 10 mins" class="w-full rounded bg-surface border border-outline px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary border-2 border-primary font-body text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Order on WhatsApp</span>
+            </button>
+          </form>
+
+          <p id="order-feedback" class="hidden font-mono text-label-sm text-primary bg-surface border border-primary rounded p-gutter-sm" role="status" data-design-text-token="label-sm"></p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="border-t border-outline-variant pt-gutter-md pb-gutter-sm text-center flex flex-col gap-gutter-xs">
+        <p class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Chai Churi</p>
+        <p class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Unofficial demo • Sample prices &amp; timings
+        </p>
+      </footer>
+    </main>
+
+    <!-- Fixed Mobile Action Bar: WhatsApp / Call / Directions -->
+    <nav aria-label="Quick stall actions" class="fixed bottom-0 inset-x-0 z-50 bg-surface-container-low border-t-2 border-primary px-page-margin py-gutter-sm">
+      <div class="max-w-lg mx-auto grid grid-cols-3 gap-gutter-xs">
+        <a href="https://wa.me/919312655343?text=Hi%20Chai%20Churi%2C%20I%20would%20like%20to%20order%20chai." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded bg-primary text-on-primary font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">WhatsApp</span>
+        </a>
+
+        <a href="tel:+919312655343" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded bg-secondary text-on-secondary font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Call</span>
+        </a>
+
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=714+near+KD+Campus+Mukherjee+Nagar+Delhi+110009" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded bg-surface text-on-surface border border-outline font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+          <span data-design-text-token="label-lg">Directions</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      // Menu category tabs
+      const tabs = document.querySelectorAll('.menu-tab');
+      const panels = document.querySelectorAll('.menu-panel');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('aria-controls');
+
+          tabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', String(isSelected));
+            t.setAttribute('tabindex', isSelected ? '0' : '-1');
+            if (isSelected) {
+              t.classList.remove('bg-primary-container', 'text-on-primary-container');
+              t.classList.add('bg-secondary', 'text-on-secondary');
+            } else {
+              t.classList.remove('bg-secondary', 'text-on-secondary');
+              t.classList.add('bg-primary-container', 'text-on-primary-container');
+            }
+          });
+
+          panels.forEach((panel) => {
+            if (panel.id === targetId) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Quick-pick buttons from menu or study break corner
+      const orderSelect = document.getElementById('order-item');
+      const orderSection = document.getElementById('order');
+      const pickButtons = document.querySelectorAll('.pick-item-btn');
+
+      pickButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const itemName = btn.getAttribute('data-pick-item');
+          if (orderSelect && itemName) {
+            orderSelect.value = itemName;
+          }
+          if (orderSection) {
+            orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // WhatsApp order form submission
+      const form = document.getElementById('whatsapp-order-form');
+      const feedback = document.getElementById('order-feedback');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const item = document.getElementById('order-item').value;
+          const qty = document.getElementById('order-qty').value || '1';
+          const pickup = document.getElementById('order-time').value || 'Soon';
+
+          const message = `Hi Chai Churi! I'd like to order: ${qty}x ${item}. Pickup time: ${pickup}.`;
+          const waUrl = `https://wa.me/919312655343?text=${encodeURIComponent(message)}`;
+
+          if (feedback) {
+            feedback.textContent = `Ready for WhatsApp: "${message}"`;
+            feedback.classList.remove('hidden');
+          }
+
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Sky Cafe — Lalita Park, Laxmi Nagar, Delhi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-wash': '#E4F3FF',
+        'sky-tint': '#82CFFF',
+        'sunset-wash': '#FFEDE7',
+        'sunset-tint': '#FFB599',
+        'sunset-glow': '#E96B34',
+        'light-primary': '#006389',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C6E7FF',
+        'light-on-primary-container': '#001E2D',
+        'light-secondary': '#A63B01',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCE',
+        'light-on-secondary-container': '#370E00',
+        'light-tertiary': '#825100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#1A1C1C',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F4',
+        'light-surface-container': '#EEEEEE',
+        'light-on-surface': '#1A1C1C',
+        'light-on-surface-variant': '#3F484E',
+        'light-outline': '#6F787F',
+        'light-outline-variant': '#BFC8D0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#82CFFF',
+        'dark-on-primary': '#00344B',
+        'dark-primary-container': '#004C6B',
+        'dark-on-primary-container': '#E4F3FF',
+        'dark-secondary': '#FFB599',
+        'dark-on-secondary': '#5A1C00',
+        'dark-secondary-container': '#7F2B00',
+        'dark-on-secondary-container': '#FFEDE7',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-background': '#121414',
+        'dark-on-background': '#E2E2E2',
+        'dark-surface': '#121414',
+        'dark-surface-container-low': '#1A1C1C',
+        'dark-surface-container': '#1E2020',
+        'dark-on-surface': '#E2E2E2',
+        'dark-on-surface-variant': '#BFC8D0',
+        'dark-outline': '#899299',
+        'dark-outline-variant': '#3F484E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'scroll-atmosphere': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'scroll-atmosphere': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'scroll-atmosphere': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@300;400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-sky-wash text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container"><div style="background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px">Unofficial demo. Bookings, orders and calls go to the designer, not the cafe. Prices and timings are samples.</div>
+
+  <div id="sky-canvas" class="min-h-[884px] bg-gradient-to-b from-sky-wash via-light-surface to-sunset-wash transition-colors duration-scroll-atmosphere ease-scroll-atmosphere" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Whisper-Quiet Editorial Masthead -->
+    <header class="w-full max-w-2xl mx-auto px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-light-outline-variant">
+      <a href="#top" class="font-headline text-headline-sm text-light-on-surface tracking-tight">
+        <span data-design-text-token="headline-sm">Open Sky Cafe</span>
+      </a>
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Unofficial demo</span>
+        <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-gutter-md">
+          <a href="#menu" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Menu</span>
+          </a>
+          <a href="#reserve" class="font-label text-label-lg text-light-primary hover:text-light-on-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Reserve</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="w-full max-w-2xl mx-auto px-page-margin pb-24 sm:pb-section">
+
+      <!-- HERO: One Tall Sky Photo with Thin Large Serif Headline Below -->
+      <section class="pt-gutter-lg pb-section">
+        <figure class="w-full overflow-hidden rounded-none mb-gutter-xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEwpZKdveI9gWMftH2jbhKOcP39wfuwciipV3_otCYYR6vfMCzSB3CdHepY27z9MqcJh6OZZokjHbKfpWvT-lKbkMWzgexashiYQc-H8dwnhuwqKHoOQ1S1onW32l-4XyzZje9Av7RqZjYSGWEZKd_qJMIFdi8xPK_0An1xbQFI-ff3-TMKG20Bw7xJXlklGxWj_50rB-wJXtz9MkXdCbhdKfT60lIrF3Tbrsc6AT4DgN_7zX6uQ" alt="Open-air terrace at Open Sky Cafe looking up into a clear morning sky" class="w-full aspect-[3/4] object-cover rounded-none block">
+        </figure>
+
+        <div class="flex flex-col gap-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">
+            Laxmi Nagar · Delhi 110092
+          </span>
+
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface text-balance">Morning coffee to sunset plates under an open Delhi sky.</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">An unhurried neighborhood cafe at 3/127 Lalita Park. Drop in for bright morning pours, chilled afternoon coolers, and easy evening meals as the sky turns warm.</p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-secondary -->
+            <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-light-on-surface text-light-on-surface bg-transparent px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">See menu</span>
+            </a>
+
+            <!-- COMPONENT: button-primary -->
+            <a href="#reserve" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Book on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU: Two-Column Text List with No Photos -->
+      <section id="menu" class="py-section border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">The Menu</span>
+          <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+            <span data-design-text-token="headline-lg">All-day pours &amp; plates</span>
+          </h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            <span data-design-text-token="body-sm">*Prices are samples.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-gutter-lg gap-y-gutter-xl">
+
+          <!-- Category 1: Coffee -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-sm text-light-on-surface pb-gutter-xs border-b border-light-outline-variant">
+              <span data-design-text-token="headline-sm">Coffee</span>
+            </h3>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Classic Pour Over</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹180*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Iced Americano</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹160*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Flat White</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹190*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hazelnut Cold Brew</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹220*</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 2: Coolers -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-sm text-light-on-surface pb-gutter-xs border-b border-light-outline-variant">
+              <span data-design-text-token="headline-sm">Coolers</span>
+            </h3>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Blood Orange Fizz</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹170*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Fresh Mint Shikanji</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹110*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Peach Iced Tea</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹150*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cucumber Basil Tonic</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹160*</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 3: Quick Bites -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-sm text-light-on-surface pb-gutter-xs border-b border-light-outline-variant">
+              <span data-design-text-token="headline-sm">Quick Bites</span>
+            </h3>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Avocado Toast</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹260*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Peri-Peri Fries</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹150*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Garlic Herb Bruschetta</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹190*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cheese Chilli Toast</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹170*</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Category 4: Meals -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-sm text-light-on-surface pb-gutter-xs border-b border-light-outline-variant">
+              <span data-design-text-token="headline-sm">Meals</span>
+            </h3>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pesto Penne Bowl</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹290*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Smoked Paneer Melt</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹240*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Margherita Flatbread</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹280*</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Herb Rice &amp; Grilled Veg</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0">₹270*</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- GALLERY: Sideways-Scrolling Strip -->
+      <section class="py-section border-t border-light-outline-variant">
+        <div class="flex items-baseline justify-between gap-gutter-md mb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Golden Hour</span>
+            <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">
+              <span data-design-text-token="headline-lg">Light through the day</span>
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Swipe</span>
+        </div>
+
+        <div class="flex overflow-x-auto gap-gutter-md snap-x snap-mandatory -mx-page-margin px-page-margin no-scrollbar">
+          <figure class="w-64 shrink-0 snap-start flex flex-col gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5dxQyLqR7x_2gBrx0tctyT8PsrylA-sCcDE-dg53sbzEJUQri1VF6anXs0yHid7SPAcA_dwm0ZhkTtFgUYz5j7y9OAekSy8uwVGDBoud-sRUI_6Z2Xyes-zWVpl8icLHnxJsnhCUvPeiCOnSicvS0b6O0dIkPReeDaC3F84f_htk8hjqx-xlGuPQ70zKUcMhu25a7iX7NJJFgiI184FcHt6eAmgyddjNOy2NPRckcbKC438n76k8LxBJJaZuTZg" alt="Morning pour-over coffee and iced latte on a sunlit table" class="w-full aspect-[3/4] object-cover rounded-none block">
+            <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              01 · Morning pours in cool daylight
+            </figcaption>
+          </figure>
+
+          <figure class="w-64 shrink-0 snap-start flex flex-col gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCE8tvrBpUJp4OmDu0bypgGIZHxM7q5alvxqVF0VcH5bC-LiRbjaOJI53d9FV813pC3SE5_an9e5hyIBhHD9znShFWF2r0Ny6zU9dwEhP7ljQL6oiYlDtvsZuNnW7nHRQea2IY5j8b11cpQzHKwGejfw5P9GiW0TfNMdYB9goyT0Te0x_eUjrjIxx7qkFC4UErQqR3-7SWmcLdhbhbN4xi2esnUumDqvHAnGHZjlg00EeOzCQ7FbxruKZ7kaYvyaA" alt="Chilled blood-orange and mint cooler catching afternoon sun" class="w-full aspect-[3/4] object-cover rounded-none block">
+            <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              02 · Afternoon citrus &amp; mint coolers
+            </figcaption>
+          </figure>
+
+          <figure class="w-64 shrink-0 snap-start flex flex-col gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDE0wBUmcPZQRVgQff7pxCr9Rb4d56VDt2TMqiWkmEk-bNYooKH6lUwXzk7WRCWLFiEeEITp7jLmgrEwmEIoev59nnG37AVjSpXLGnYd1nc_8dtGJ6Os_aNx1wKHqS30dtwOP_P9f4RzUFnwTtN2v0ry31joefQwZsL8HQUDnWzYz2180udeX8UMpKq2GAHsCzqqoxZLvthl2bIEstP5EOpxLdWR5jXl6IxE_bnznOGiELICkoiennK0H0RLchELg" alt="Open-air cafe seating corner bathed in Delhi sunset orange light" class="w-full aspect-[3/4] object-cover rounded-none block">
+            <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              03 · Sunset hour at Lalita Park
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- VISIT & TIMINGS: Address, Timings Placeholder, Open in Maps, Phone -->
+      <section id="visit" class="py-section border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Visit Us</span>
+          <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">
+            <span data-design-text-token="headline-lg">Find the terrace</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Address</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Open Sky Cafe<br>
+              3/127 Lalita Park, Laxmi Nagar<br>
+              Delhi 110092
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="https://maps.google.com/?q=Open+Sky+Cafe,+3/127+Lalita+Park,+Laxmi+Nagar,+Delhi+110092" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary underline underline-offset-4 hover:text-light-on-secondary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Open in Maps</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Timings</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                Daily · 12 pm to 11 pm (sample)
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Phone</span>
+              <a href="tel:+919312655343" class="font-body text-body-md text-light-on-surface hover:text-light-secondary transition-colors duration-state-change tabular-nums">
+                <span data-design-text-token="body-md">93126 55343 (demo)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHATSAPP RESERVATION FORM -->
+      <section id="reserve" class="py-section border-t border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Table Note</span>
+          <h2 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface text-balance">
+            <span data-design-text-token="headline-lg">Book on WhatsApp</span>
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+            Leave your details below to open a pre-filled WhatsApp message with our team.
+          </p>
+        </div>
+
+        <form id="whatsapp-booking-form" class="flex flex-col gap-gutter-lg max-w-lg">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Your name</span>
+            <input id="guest-name" type="text" required placeholder="Aarav Sharma" class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:border-light-secondary transition-colors duration-state-change">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-lg">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Guests</span>
+              <input id="guest-count" type="number" min="1" max="20" required placeholder="2" inputmode="numeric" class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:border-light-secondary transition-colors duration-state-change tabular-nums">
+            </label>
+
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Date &amp; time</span>
+              <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant focus-within:border-light-secondary transition-colors duration-state-change">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant">schedule</span>
+                <input id="guest-time" type="text" required placeholder="Today, 5:30 PM" class="w-full bg-transparent border-0 px-0 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0">
+              </div>
+            </label>
+          </div>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Note (optional)</span>
+            <input id="guest-note" type="text" placeholder="Corner table if available" class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:border-light-secondary transition-colors duration-state-change">
+          </label>
+
+          <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">Send on WhatsApp</span>
+            </button>
+
+            <span id="booking-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary" hidden>
+              Opening WhatsApp with your table details...
+            </span>
+          </div>
+        </form>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="pt-gutter-xl pb-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Open Sky Cafe · 3/127 Lalita Park, Laxmi Nagar, Delhi 110092
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">
+          Unofficial demo
+        </span>
+      </footer>
+
+    </main>
+
+    <!-- FIXED BOTTOM ACTION BAR ON PHONES -->
+    <nav aria-label="Quick contact actions" class="fixed bottom-0 inset-x-0 z-50 sm:hidden bg-light-surface border-t border-light-outline-variant grid grid-cols-3">
+      <a href="https://wa.me/919312655343?text=Hi%20Open%20Sky%20Cafe%2C%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">WhatsApp</span>
+      </a>
+
+      <a href="tel:+919312655343" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-on-surface border-x border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Call</span>
+      </a>
+
+      <a href="https://maps.google.com/?q=Open+Sky+Cafe,+3/127+Lalita+Park,+Laxmi+Nagar,+Delhi+110092" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-secondary hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Directions</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('sky-canvas');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function lerp(a, b, t) {
+        return Math.round(a + (b - a) * t);
+      }
+
+      function updateSkyAtmosphere() {
+        if (!canvas || prefersReduced) return;
+        var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        var progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
+
+        // Interpolate smoothly:
+        // 0.0 -> Morning Sky Blue (#E4F3FF: 228, 243, 255)
+        // 0.45 -> Crisp Daylight White (#FFFFFF: 255, 255, 255)
+        // 1.0 -> Sunset Orange Wash (#FFDBCE: 255, 219, 206)
+        var r, g, b;
+        if (progress < 0.45) {
+          var t1 = progress / 0.45;
+          r = lerp(228, 255, t1);
+          g = lerp(243, 255, t1);
+          b = lerp(255, 255, t1);
+        } else {
+          var t2 = (progress - 0.45) / 0.55;
+          r = lerp(255, 255, t2);
+          g = lerp(255, 219, t2);
+          b = lerp(255, 206, t2);
+        }
+        canvas.style.backgroundImage = 'none';
+        canvas.style.backgroundColor = 'rgb(' + r + ', ' + g + ', ' + b + ')';
+      }
+
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          window.requestAnimationFrame(function () {
+            updateSkyAtmosphere();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+      updateSkyAtmosphere();
+
+      var form = document.getElementById('whatsapp-booking-form');
+      var feedback = document.getElementById('booking-feedback');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('guest-name').value || '').trim();
+          var guests = (document.getElementById('guest-count').value || '').trim();
+          var time = (document.getElementById('guest-time').value || '').trim();
+          var note = (document.getElementById('guest-note').value || '').trim();
+
+          var lines = [
+            'Hi Open Sky Cafe,',
+            'I would like to reserve a table.',
+            'Name: ' + name,
+            'Guests: ' + guests,
+            'Date & Time: ' + time
+          ];
+          if (note) {
+            lines.push('Note: ' + note);
+          }
+
+          var url = 'https://wa.me/919312655343?text=' + encodeURIComponent(lines.join('\n'));
+          if (feedback) {
+            feedback.hidden = false;
+          }
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
