@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uncle Shake — Laxmi Nagar, Delhi | Candy Bento</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4A1E6B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F2DAFF',
+        'on-primary-container': '#330154',
+        'pastel-pink': '#FFD1E3',
+        'on-pastel-pink': '#3A1254',
+        'pastel-mint': '#B8F2D6',
+        'on-pastel-mint': '#0F3824',
+        'pastel-butter': '#FFF0B3',
+        'on-pastel-butter': '#3D2900',
+        'pastel-lavender': '#E9D5FF',
+        'on-pastel-lavender': '#330154',
+        'surface': '#FFF9FB',
+        'on-surface': '#2A123D',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0F5',
+        'surface-container': '#F8E8EE',
+        'on-surface-variant': '#5D4370',
+        'outline': '#7D6491',
+        'outline-variant': '#E3CFE8',
+        'whatsapp': '#127A3E',
+        'on-whatsapp': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Courier Prime"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'hero-tint': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hero-tint': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hero-tint': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-4xl mx-auto px-page-margin pt-gutter-lg pb-24 sm:pb-gutter-xl flex flex-col gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <p class="bg-primary text-on-primary text-center text-label-sm rounded-full px-3 py-2">Unofficial demo. Orders and calls go to the designer, not the shop.</p>
+
+    <!-- Top Floating Candy Bento Header -->
+    <header class="bg-surface-container-lowest border-2 border-outline-variant rounded-full px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">icecream</span>
+        </span>
+        <span class="font-headline text-headline-md text-primary truncate" data-design-text-token="headline-md">Uncle Shake</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs bg-pastel-butter text-on-pastel-butter font-body text-label-sm px-gutter-md py-gutter-xs rounded-full border-2 border-primary">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm">Unofficial demo</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Bento Grid -->
+    <main class="grid grid-cols-2 sm:grid-cols-6 gap-gutter-md">
+
+      <!-- HERO HEADLINE TILE (Tapping any flavour changes this tile's pastel colour) -->
+      <section id="hero-tile" aria-label="Hero" class="col-span-2 sm:col-span-4 bg-pastel-pink text-on-pastel-pink rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-hero-tint ease-hero-tint">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs bg-surface-container-lowest text-primary font-body text-label-sm px-gutter-md py-gutter-xs rounded-full border-2 border-primary">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">palette</span>
+              <span id="active-flavour-badge" data-design-text-token="label-sm">Flavour mood: Strawberry Bubblegum</span>
+            </span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-balance">Thick shakes &amp; sweet treats in Laxmi Nagar</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-pretty max-w-prose">Shakes, desserts, breakfast bites &amp; chilled soft drinks on Mangal Bazar Road. Tap any flavour below to switch the hero mood.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="#menu" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-body text-label-lg px-gutter-xl py-gutter-md rounded-full transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg">See menu</span>
+          </a>
+
+          <a href="#order" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-whatsapp text-on-whatsapp font-body text-label-lg px-gutter-xl py-gutter-md rounded-full transition-transform duration-state-change ease-state-change active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Order on WhatsApp</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- HERO BIG SHAKE PHOTO TILE -->
+      <div class="col-span-2 sm:col-span-2 bg-pastel-mint text-on-pastel-mint rounded-xl p-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="relative w-full h-64 sm:h-full min-h-60 rounded-lg overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBn9eDFsGnLaS_P_FlAe3gInGDEKcg7_ORNWmln3DtAkpPO0ANUte_ArqeqtOodDxvRHFnhJJ7gI_gG72qXCMS9V_s8WlAqRURcIy9DejCWYOtDIMmLcKfQdteshiyTowy0PgYpRzX2cZIpAg8BKDxAX6y43qAGv5JnSuPC39LcBY8Fh9PuYRYNOCce4lL0sUhypH58K-PY-vTBHM73PP142vHcv38zMJX35jkfLfL4owwB2g" alt="Thick strawberry and chocolate milkshake topped with whipped cream and candy sprinkles at Uncle Shake" class="w-full h-full object-cover">
+        </div>
+        <div class="px-gutter-sm pb-gutter-xs flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-label-sm text-on-pastel-mint" data-design-text-token="label-sm">House Signature</span>
+          <span class="font-mono text-mono-md text-on-pastel-mint tabular-nums" data-design-text-token="mono-md">₹150*</span>
+        </div>
+      </div>
+
+      <!-- TIMINGS PLACEHOLDER TILE -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-1 sm:col-span-3 bg-pastel-mint text-on-pastel-mint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Timings</h2>
+        </header>
+        <div class="flex flex-col gap-gutter-xs">
+          <p class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">12 pm to 11 pm</p>
+          <p class="font-body text-label-sm" data-design-text-token="label-sm">All week (sample timings)</p>
+        </div>
+      </article>
+
+      <!-- PHONE TILE -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-1 sm:col-span-3 bg-pastel-lavender text-on-pastel-lavender rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Call shop</h2>
+        </header>
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="tel:+919312655343" class="font-mono text-mono-md underline decoration-2 underline-offset-4 tabular-nums" data-design-text-token="mono-md">93126 55343 (demo)</a>
+          <p class="font-body text-label-sm" data-design-text-token="label-sm">Tap to ring for pickup</p>
+        </div>
+      </article>
+
+      <!-- MENU SECTION HEADER TILE -->
+      <section id="menu" class="col-span-2 sm:col-span-6 bg-surface-container-low rounded-xl p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-2 border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">Candy Bento Menu</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Tap any flavour card to change the hero colour and add it to your WhatsApp order. *Prices are samples.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs bg-surface-container-lowest text-primary font-body text-label-sm px-gutter-md py-gutter-xs rounded-full border-2 border-primary self-start sm:self-center">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">touch_app</span>
+          <span data-design-text-token="label-sm">Interactive flavours</span>
+        </span>
+      </section>
+
+      <!-- TALL FLAVOUR CARD 1: SHAKES (Pastel Pink) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-2 sm:col-span-3 bg-pastel-pink text-on-pastel-pink rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg min-h-80">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_drink</span>
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Shakes</h3>
+          </div>
+          <span class="font-mono text-mono-md bg-surface-container-lowest text-primary px-gutter-md py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-md">₹160*</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-flavour="Strawberry Bubblegum" data-hero-bg="bg-pastel-pink" data-hero-text="text-on-pastel-pink" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="true">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Strawberry Bubblegum</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pink candy cream &amp; sprinkles</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹170*</span>
+          </button>
+
+          <button type="button" data-flavour="Mint Oreo Crunch" data-hero-bg="bg-pastel-mint" data-hero-text="text-on-pastel-mint" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Mint Oreo Crunch</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cool peppermint &amp; cookie crumble</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹180*</span>
+          </button>
+
+          <button type="button" data-flavour="Belgian Choco Thick" data-hero-bg="bg-pastel-butter" data-hero-text="text-on-pastel-butter" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Belgian Choco Thick</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Double cocoa &amp; fudge swirl</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹140*</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- TALL FLAVOUR CARD 2: DESSERTS (Pastel Mint) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-2 sm:col-span-3 bg-pastel-mint text-on-pastel-mint rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg min-h-80">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cake</span>
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Desserts</h3>
+          </div>
+          <span class="font-mono text-mono-md bg-surface-container-lowest text-primary px-gutter-md py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-md">₹190*</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-flavour="Candy Scoop Waffle" data-hero-bg="bg-pastel-pink" data-hero-text="text-on-pastel-pink" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Candy Scoop Waffle</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Warm waffle, pink scoop &amp; drizzle</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹150*</span>
+          </button>
+
+          <button type="button" data-flavour="Brownie Fudge Jar" data-hero-bg="bg-pastel-lavender" data-hero-text="text-on-pastel-lavender" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Brownie Fudge Jar</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Warm brownie, vanilla &amp; nuts</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹120*</span>
+          </button>
+
+          <button type="button" data-flavour="Mint Choco Sundae" data-hero-bg="bg-pastel-mint" data-hero-text="text-on-pastel-mint" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Mint Choco Sundae</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Chilled mint cream &amp; choco chips</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹110*</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- TALL FLAVOUR CARD 3: BREAKFAST (Pastel Butter) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-2 sm:col-span-3 bg-pastel-butter text-on-pastel-butter rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg min-h-80">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bakery_dining</span>
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Breakfast</h3>
+          </div>
+          <span class="font-mono text-mono-md bg-surface-container-lowest text-primary px-gutter-md py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-md">₹100*</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-flavour="Grilled Club Sandwich" data-hero-bg="bg-pastel-butter" data-hero-text="text-on-pastel-butter" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Grilled Club Sandwich</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Triple-layer toasted veggie &amp; cheese</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹90*</span>
+          </button>
+
+          <button type="button" data-flavour="Classic Cold Coffee" data-hero-bg="bg-pastel-butter" data-hero-text="text-on-pastel-butter" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Classic Cold Coffee</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Frothy espresso blend over ice</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹80*</span>
+          </button>
+
+          <button type="button" data-flavour="Cheese Masala Maggi" data-hero-bg="bg-pastel-pink" data-hero-text="text-on-pastel-pink" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Cheese Masala Maggi</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Hot street-style noodles &amp; cheddar</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹150*</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- TALL FLAVOUR CARD 4: SOFT DRINKS (Pastel Lavender) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-2 sm:col-span-3 bg-pastel-lavender text-on-pastel-lavender rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg min-h-80">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_bar</span>
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Soft Drinks</h3>
+          </div>
+          <span class="font-mono text-mono-md bg-surface-container-lowest text-primary px-gutter-md py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-md">₹160*</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-flavour="Blueberry Fizz Cooler" data-hero-bg="bg-pastel-lavender" data-hero-text="text-on-pastel-lavender" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Blueberry Fizz Cooler</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sparkling berry soda &amp; crushed ice</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹170*</span>
+          </button>
+
+          <button type="button" data-flavour="Fresh Mint Mojito" data-hero-bg="bg-pastel-mint" data-hero-text="text-on-pastel-mint" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Fresh Mint Mojito</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Zesty lime, mint leaves &amp; fizz</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹180*</span>
+          </button>
+
+          <button type="button" data-flavour="Kala Khatta Sparkler" data-hero-bg="bg-pastel-lavender" data-hero-text="text-on-pastel-lavender" class="flavour-btn w-full text-left bg-surface-container-lowest text-on-surface border-2 border-outline-variant hover:border-primary rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm transition-transform duration-state-change ease-state-change active:scale-95" aria-pressed="false">
+            <div class="flex flex-col">
+              <span class="font-body text-title-md" data-design-text-token="title-md">Kala Khatta Sparkler</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tangy jamun masala soda</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary shrink-0 tabular-nums" data-design-text-token="mono-md">₹140*</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- GALLERY BENTO TILES -->
+      <section aria-label="Gallery" class="col-span-2 sm:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+        <div class="col-span-2 sm:col-span-1 bg-pastel-mint text-on-pastel-mint rounded-xl p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="aspect-square rounded-lg overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDE6yy8lKVsQeI4B_L_qGjPWiIuF2hxu3G7Uxiwz2iGSvKZEp-fBHFAmjnUGo0tYoeLwTQlfOBQz4ovW7nF41poztGSOqWFvBjQFvxuP0JFD25Dt6JaYJkRjrI20sz_Q5ghtPVbjRaX8q_E0Q36lj2Qjt6zBsH02tfNa6VHOT-61JGxgYXHax3RJFp8FTpUfkmxtU09KNCrsxtaX2q8ruTJ5cf_RW7jyFkc0gJIz8HABIp0Fps3FCU4" alt="Belgian waffle with pastel pink ice cream and chocolate drizzle" class="w-full h-full object-cover">
+          </div>
+          <span class="font-body text-label-sm px-gutter-xs pb-gutter-xs" data-design-text-token="label-sm">Loaded Waffles</span>
+        </div>
+
+        <div class="col-span-1 bg-pastel-butter text-on-pastel-butter rounded-xl p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="aspect-square rounded-lg overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5PjuCr_M_UzJgPBjIBqXLJkoJJr-S0XU83ShX-O7Hawp5EtObe4yfdh8yK3s_Nj2Un0qQCixFzs9sFBoehVr99FsNpGcV1O8Nj7suko9CpyVH9Dl2lWSAIgXX4M-AT4pnFEZChfFoOTsrA62tdkC_57MpZ92TNDSLIAXOaE77yJxe6gV5X8umacnJuLKYAjvjwuDefZQ0YndlkITStSwl7cBcG1Gv5d2WTNlk9rTC-D4QEuYlTObCVyXF" alt="Toasted club sandwich and iced coffee breakfast combo" class="w-full h-full object-cover">
+          </div>
+          <span class="font-body text-label-sm px-gutter-xs pb-gutter-xs" data-design-text-token="label-sm">Morning Bites</span>
+        </div>
+
+        <div class="col-span-1 bg-pastel-lavender text-on-pastel-lavender rounded-xl p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="aspect-square rounded-lg overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD11goxgDOs2ihDPGmHxcDDjt0K0xekA1yyJBi2PiLPiTOyfFavKStDPUkGGu0ikrk8LD7-M6jyBqcNq5F-HHfqLvoZXDFIx-OCcYdX6z9tmhRuqbVAnrV0ySHsPgIUM577pIutCNjhw_3MXKCgAjk_feKT9VXgLhYJsU9kWNu9_DwOI3wOFAM05vv_rOCmYS0ekO2TYtYoeVlGf4U-MurWUMHCUr21n5cp99mroVJjPPRCg9vwizzV" alt="Sparkling mint mojito and berry cooler with crushed ice" class="w-full h-full object-cover">
+          </div>
+          <span class="font-body text-label-sm px-gutter-xs pb-gutter-xs" data-design-text-token="label-sm">Fizz Coolers</span>
+        </div>
+      </section>
+
+      <!-- MAP & ADDRESS BENTO TILE -->
+      <article id="directions" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-2 sm:col-span-3 bg-pastel-pink text-on-pastel-pink rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Visit Uncle Shake</h2>
+          </div>
+          <span class="font-body text-label-sm bg-surface-container-lowest text-primary px-gutter-md py-gutter-xs rounded-full" data-design-text-token="label-sm">Delhi 110092</span>
+        </header>
+
+        <!-- Clean illustrated bento map preview -->
+        <div class="relative bg-surface-container-lowest rounded-lg p-gutter-lg border-2 border-outline-variant overflow-hidden flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pin_drop</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-body text-title-md text-primary" data-design-text-token="title-md">Mangal Bazar Road</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">F Block, Laxmi Nagar</span>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            F-170A, Mangal Bazar Road, F Block, Laxmi Nagar, Delhi 110092
+          </p>
+        </div>
+
+        <footer>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Uncle+Shake+F-170A+Mangal+Bazar+Road+F+Block+Laxmi+Nagar+Delhi+110092" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-container-lowest text-primary border-2 border-primary font-body text-label-lg px-gutter-xl py-gutter-md rounded-full transition-transform duration-state-change ease-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+            <span data-design-text-token="label-lg">Open in Maps</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- WHATSAPP ORDER FORM BENTO TILE -->
+      <section id="order" class="col-span-2 sm:col-span-3 bg-surface-container-lowest border-2 border-primary rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-whatsapp" aria-hidden="true">chat</span>
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Quick WhatsApp Order</h2>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Pick your item, quantity &amp; pickup time to send a ready message.
+          </p>
+        </header>
+
+        <form id="whatsapp-order-form" class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Item</span>
+            <input id="order-item" type="text" value="Strawberry Bubblegum" required placeholder="e.g. Strawberry Bubblegum" class="w-full bg-surface-container-low text-on-surface placeholder:text-outline border-2 border-outline-variant focus:border-primary focus:ring-0 rounded-md px-gutter-lg py-gutter-sm font-body text-body-md">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Quantity</span>
+              <input id="order-qty" type="number" min="1" max="20" value="1" required inputmode="numeric" class="w-full bg-surface-container-low text-on-surface border-2 border-outline-variant focus:border-primary focus:ring-0 rounded-md px-gutter-lg py-gutter-sm font-mono text-mono-md tabular-nums">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Pickup time</span>
+              <input id="order-time" type="text" value="In 20 mins" required placeholder="e.g. 6:30 PM" class="w-full bg-surface-container-low text-on-surface placeholder:text-outline border-2 border-outline-variant focus:border-primary focus:ring-0 rounded-md px-gutter-lg py-gutter-sm font-body text-body-md">
+            </label>
+          </div>
+
+          <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-whatsapp text-on-whatsapp font-body text-label-lg px-gutter-xl py-gutter-md rounded-full transition-transform duration-state-change ease-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Order on WhatsApp</span>
+          </button>
+
+          <p id="order-preview" hidden class="bg-pastel-mint text-on-pastel-mint rounded-md p-gutter-md font-body text-label-sm text-pretty"></p>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low rounded-xl p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm border-2 border-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Uncle Shake</span>
+        <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">F-170A, Mangal Bazar Road, F Block, Laxmi Nagar, Delhi 110092</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">93126 55343 (demo)</span>
+        <span class="bg-pastel-butter text-on-pastel-butter font-body text-label-sm px-gutter-md py-gutter-xs rounded-full border-2 border-primary" data-design-text-token="label-sm">Unofficial demo</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Fixed Bottom Action Bar on Phones -->
+  <nav aria-label="Quick actions" class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-surface-container-lowest border-t-2 border-outline-variant px-gutter-md py-gutter-sm">
+    <div class="grid grid-cols-3 gap-gutter-sm max-w-md mx-auto">
+      <a href="https://wa.me/919312655343" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs bg-whatsapp text-on-whatsapp font-body text-label-sm py-gutter-md px-gutter-sm rounded-full">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span data-design-text-token="label-sm">WhatsApp</span>
+      </a>
+      <a href="tel:+919312655343" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-body text-label-sm py-gutter-md px-gutter-sm rounded-full">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span data-design-text-token="label-sm">Call</span>
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Uncle+Shake+F-170A+Mangal+Bazar+Road+F+Block+Laxmi+Nagar+Delhi+110092" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs bg-pastel-pink text-on-pastel-pink border-2 border-primary font-body text-label-sm py-gutter-md px-gutter-sm rounded-full">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+        <span data-design-text-token="label-sm">Directions</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      var heroTile = document.getElementById('hero-tile');
+      var badge = document.getElementById('active-flavour-badge');
+      var orderItemInput = document.getElementById('order-item');
+      var buttons = document.querySelectorAll('.flavour-btn');
+      var bgClasses = ['bg-pastel-pink', 'bg-pastel-mint', 'bg-pastel-butter', 'bg-pastel-lavender'];
+      var textClasses = ['text-on-pastel-pink', 'text-on-pastel-mint', 'text-on-pastel-butter', 'text-on-pastel-lavender'];
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var flavour = btn.getAttribute('data-flavour');
+          var nextBg = btn.getAttribute('data-hero-bg');
+          var nextText = btn.getAttribute('data-hero-text');
+
+          bgClasses.forEach(function (c) { heroTile.classList.remove(c); });
+          textClasses.forEach(function (c) { heroTile.classList.remove(c); });
+          heroTile.classList.add(nextBg, nextText);
+
+          if (badge) {
+            badge.textContent = 'Flavour mood: ' + flavour;
+          }
+          if (orderItemInput) {
+            orderItemInput.value = flavour;
+          }
+
+          buttons.forEach(function (other) {
+            other.setAttribute('aria-pressed', 'false');
+            other.classList.remove('border-primary');
+            other.classList.add('border-outline-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('border-outline-variant');
+          btn.classList.add('border-primary');
+        });
+      });
+
+      var form = document.getElementById('whatsapp-order-form');
+      var preview = document.getElementById('order-preview');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var item = document.getElementById('order-item').value.trim();
+          var qty = document.getElementById('order-qty').value.trim();
+          var time = document.getElementById('order-time').value.trim();
+          var message = 'Hi Uncle Shake! Order: ' + qty + 'x ' + item + ' (Pickup: ' + time + ')';
+          var url = 'https://wa.me/919312655343?text=' + encodeURIComponent(message);
+          if (preview) {
+            preview.textContent = 'Ready for WhatsApp: "' + message + '"';
+            preview.hidden = false;
+          }
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
