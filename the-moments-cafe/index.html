@@ -1,0 +1,816 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Moment&#39;s Cafe — Bhajanpura, Delhi (Unofficial Demo)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral-tape': '#E86A53',
+        'paper-cream': '#FAF3E8',
+        'espresso-brown': '#3B2419',
+        'success': '#2E6B3E',
+        'warning': '#A6631B',
+        'light-primary': '#241007',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3B2419',
+        'light-on-primary-container': '#FFEDE6',
+        'light-secondary': '#A63A27',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDAD3',
+        'light-on-secondary-container': '#650900',
+        'light-tertiary': '#011819',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#162D2E',
+        'light-on-tertiary-container': '#CEE7E8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8EF',
+        'light-on-background': '#1E1B15',
+        'light-surface': '#FFF8EF',
+        'light-surface-dim': '#E0D9CF',
+        'light-surface-bright': '#FFF8EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF3E8',
+        'light-surface-container': '#F4EDE2',
+        'light-surface-container-high': '#EEE7DC',
+        'light-surface-container-highest': '#E8E2D7',
+        'light-on-surface': '#1E1B15',
+        'light-surface-variant': '#F0DFD8',
+        'light-on-surface-variant': '#504440',
+        'light-outline': '#82746F',
+        'light-outline-variant': '#D4C3BD',
+        'light-inverse-surface': '#333029',
+        'light-inverse-on-surface': '#F7F0E5',
+        'light-inverse-primary': '#E5BEAE',
+        'dark-primary': '#E5BEAE',
+        'dark-on-primary': '#432B1F',
+        'dark-primary-container': '#3B2419',
+        'dark-on-primary-container': '#FFEDE6',
+        'dark-secondary': '#FFB4A6',
+        'dark-on-secondary': '#650900',
+        'dark-secondary-container': '#862212',
+        'dark-on-secondary-container': '#FFDAD3',
+        'dark-tertiary': '#B2CBCC',
+        'dark-on-tertiary': '#1D3435',
+        'dark-tertiary-container': '#162D2E',
+        'dark-on-tertiary-container': '#CEE7E8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15130D',
+        'dark-on-background': '#E8E2D7',
+        'dark-surface': '#15130D',
+        'dark-surface-dim': '#15130D',
+        'dark-surface-bright': '#3C3931',
+        'dark-surface-container-lowest': '#100E08',
+        'dark-surface-container-low': '#1E1B15',
+        'dark-surface-container': '#221F19',
+        'dark-surface-container-high': '#2C2A23',
+        'dark-surface-container-highest': '#37342D',
+        'dark-on-surface': '#E8E2D7',
+        'dark-surface-variant': '#504440',
+        'dark-on-surface-variant': '#D4C3BD',
+        'dark-outline': '#9C8E88',
+        'dark-outline-variant': '#504440',
+        'dark-inverse-surface': '#E8E2D7',
+        'dark-inverse-on-surface': '#333029',
+        'dark-inverse-primary': '#75584A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Caveat"', 'sans-serif'],
+        'headline': ['"Caveat"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(59, 36, 25, 0.045) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+    .notebook-ruled {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        rgba(212, 195, 189, 0.45) 31px,
+        rgba(212, 195, 189, 0.45) 32px
+      );
+    }
+    .postcard-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #A63A27 0px,
+        #A63A27 10px,
+        transparent 10px,
+        transparent 20px,
+        #3B2419 20px,
+        #3B2419 30px,
+        transparent 30px,
+        transparent 40px
+      );
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body paper-grain min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Top Script-Signature Header -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+    <div class="bg-light-secondary text-light-on-secondary text-center text-body-sm font-label px-3 py-1">Unofficial demo. Bookings and calls go to the designer, not the cafe.</div>
+    <div class="max-w-3xl mx-auto px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="#top" class="flex items-center gap-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary rounded-sm">
+        <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">The Moment&#39;s Cafe</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Unofficial demo</span>
+        <a href="#menu" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-opacity duration-state-change ease-state-change hover:opacity-90" data-design-text-token="label-md">Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-3xl mx-auto px-page-margin pt-gutter-lg pb-24 md:pb-section flex flex-col gap-section">
+
+    <!-- HERO: Collage of tilted polaroids with tape strips -->
+    <section aria-labelledby="hero-heading" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-col items-start gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm -rotate-1" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+          <span>Bhajanpura, Delhi 110053</span>
+        </span>
+        <h1 id="hero-heading" class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance" data-design-text-token="display-lg-mobile">
+          Warm mugs, cold shakes &amp; neighborhood moments.
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          A cozy corner on Gali No. 3 for unhurried coffee, loaded snacks, and birthday tables with friends.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-secondary -->
+          <a href="#menu" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary border border-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">See menu</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#visit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary shadow-sm transition-transform duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Book on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Polaroid Collage -->
+      <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm items-start">
+        <!-- Polaroid 1 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative bg-light-surface-container-lowest p-gutter-sm pb-gutter-md rounded-xs shadow-md border border-light-outline-variant -rotate-2">
+          <div aria-hidden="true" class="absolute -top-2 left-1/2 -translate-x-1/2 w-14 h-4 bg-coral-tape/80 rotate-2 rounded-none shadow-xs"></div>
+          <div class="w-full aspect-square bg-light-surface-container overflow-hidden mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDb3w3auoL5dDSviVofmQvP98uL_UakYxsD0Ow1F7LDr8USgFGZgZglngQTcpn_TnRFIiy2mzr0fnYDIZ9t9TfslX624KjQ49xtrhDUiLbKLl6SEFTI7ziMwgL9ffaG-VjnK1r_wVo2JtGSHtsNoEyAv_HEkGLCLKXscqx3mTcbegrwGpldmQfDLLq14nMlWEKeWNSStlwhkFd0OFy_6GNFyHLau6AXD59mMwyZKYPEczStaN6YMY4KR9yc" alt="Iced caramel coffee on a wooden cafe table" class="w-full h-full object-cover">
+          </div>
+          <p class="font-headline text-headline-sm text-light-primary text-center" data-design-text-token="headline-sm">Cold brew &amp; swirls</p>
+        </article>
+
+        <!-- Polaroid 2 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative bg-light-surface-container-lowest p-gutter-sm pb-gutter-md rounded-xs shadow-md border border-light-outline-variant rotate-2 translate-y-3">
+          <div aria-hidden="true" class="absolute -top-2 right-4 w-14 h-4 bg-light-surface-container-highest/90 border border-light-outline-variant -rotate-3 rounded-none"></div>
+          <div class="w-full aspect-[3/4] bg-light-surface-container overflow-hidden mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfvIbM91TP_8735cQQleOMeNI5M4aQILD99Z1TqYYMpMpaz1Zh29qLjC3WPTYQ-1o-Hky-_rQzy4gyN8uKZzNgqCAZWGTzuvne4N2fesWe87T4PzIvOnAVcsV3La4Aq9gmVMGMnqfllq1724AcztxOWrJM8S3BG9pmRYi6K5eGDNSpnshkhxjce59raq8HVfKJ4sHaa8f-bygGPPivHr7BQXO7MV7DBxcBf4uWjfQgl83mJN5upKJgjO9-ZlOr" alt="Thick chocolate cookie shake with golden fries" class="w-full h-full object-cover">
+          </div>
+          <p class="font-headline text-headline-sm text-light-primary text-center" data-design-text-token="headline-sm">Shakes &amp; fries</p>
+        </article>
+
+        <!-- Polaroid 3 (spans 2 cols) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-2 relative bg-light-surface-container-lowest p-gutter-sm pb-gutter-md rounded-xs shadow-md border border-light-outline-variant rotate-1 mx-gutter-sm">
+          <div aria-hidden="true" class="absolute -top-2 left-6 w-16 h-4 bg-coral-tape/80 -rotate-2 rounded-none"></div>
+          <div aria-hidden="true" class="absolute -top-2 right-6 w-12 h-4 bg-coral-tape/80 rotate-3 rounded-none"></div>
+          <div class="w-full aspect-[16/9] bg-light-surface-container overflow-hidden mb-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnroOiozRcYbjyHX52jXukHNEj8n3GM4t3fPRX0GdI8N-3SU1iyCL4Jy2Eih9FYCRyDb54sWVe7AthNxzNG8neNffO7M8Qa0apBnCO6bKfJak2gwhFGMSi0X4O1LuJm0XGSmLfgQ1juvlf8wa9Oo70F7u4OQ5jZEaGb57-0uS_bL131ojqOIj3rIyGCjuCG9OJIWEWG9bdrR8TzExT-WXgg8othDZVSJ414h0K3t7SkJkX6N6OjGX-cKyh" alt="Cozy corner table inside The Moment&#39;s Cafe with warm fairy lights" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm px-gutter-xs">
+            <p class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">Our corner in C-Block, Bhajanpura</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant shrink-0 whitespace-nowrap" data-design-text-token="body-sm">Gali No. 3</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MENU: Two open notebook pages with tabs Coffee, Shakes, Snacks, Desserts -->
+    <section id="menu" aria-labelledby="menu-heading" class="flex flex-col gap-gutter-md scroll-mt-16">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="menu-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg-mobile">
+          From the cafe notebook
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Flip through the tabs below. *Prices are samples.
+        </p>
+      </div>
+
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="Menu categories" class="flex flex-wrap gap-gutter-sm">
+          <button role="tab" id="tab-coffee" aria-selected="true" aria-controls="panel-coffee" tabindex="0" data-menu-tab="coffee" class="menu-tab px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Coffee</span>
+          </button>
+          <button role="tab" id="tab-shakes" aria-selected="false" aria-controls="panel-shakes" tabindex="-1" data-menu-tab="shakes" class="menu-tab px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Shakes</span>
+          </button>
+          <button role="tab" id="tab-snacks" aria-selected="false" aria-controls="panel-snacks" tabindex="-1" data-menu-tab="snacks" class="menu-tab px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Snacks</span>
+          </button>
+          <button role="tab" id="tab-desserts" aria-selected="false" aria-controls="panel-desserts" tabindex="-1" data-menu-tab="desserts" class="menu-tab px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+            <span data-design-text-token="label-lg">Desserts</span>
+          </button>
+        </div>
+
+        <!-- Open Notebook Container -->
+        <div class="bg-light-primary-container p-gutter-sm rounded-md shadow-md">
+          <!-- Coffee Panel -->
+          <div role="tabpanel" id="panel-coffee" aria-labelledby="tab-coffee" tabindex="0" class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <!-- Left Notebook Page -->
+            <div class="bg-light-surface-container-lowest p-gutter-md rounded-sm notebook-ruled border-l-4 border-coral-tape flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Hot brews</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Page 01</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Classic Cappuccino</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Espresso with steamed milk &amp; cocoa dust</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹120*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Hazelnut Latte</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Smooth roasted hazelnut &amp; double shot</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹150*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Cafe Mocha</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dark chocolate &amp; espresso comfort cup</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹160*</span>
+                </li>
+              </ul>
+            </div>
+            <!-- Right Notebook Page -->
+            <div class="bg-light-surface-container-low p-gutter-md rounded-sm notebook-ruled border-l-4 border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Iced &amp; cold</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Page 02</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Signature Cold Coffee</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Blended thick with a scoop of vanilla</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹130*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Iced Caramel Macchiato</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Layered milk, espresso &amp; caramel drizzle</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹170*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Brownie Cold Coffee</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chilled coffee topped with fudge crumble</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹180*</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Shakes Panel -->
+          <div role="tabpanel" id="panel-shakes" aria-labelledby="tab-shakes" tabindex="0" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-lowest p-gutter-md rounded-sm notebook-ruled border-l-4 border-coral-tape flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Thick shakes</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Page 03</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Oreo Crumble Shake</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Crushed cookies, whipped cream &amp; choco rim</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹160*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">KitKat Crunch Shake</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Wafer chocolate blended creamy</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹170*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Belgian Dark Choco</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Rich cocoa fudge &amp; chocolate chips</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹180*</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bg-light-surface-container-low p-gutter-md rounded-sm notebook-ruled border-l-4 border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Fruity &amp; coolers</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Page 04</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Strawberry Cream Shake</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Berry compote swirled with ice cream</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹150*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Mint Virgin Mojito</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fresh lime, crushed mint &amp; fizz</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹120*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Peach Iced Tea</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chilled brewed tea over ice &amp; lemon</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹110*</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Snacks Panel -->
+          <div role="tabpanel" id="panel-snacks" aria-labelledby="tab-snacks" tabindex="0" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-lowest p-gutter-md rounded-sm notebook-ruled border-l-4 border-coral-tape flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Toasted &amp; grilled</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Page 05</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Tandoori Paneer Sandwich</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Spiced cottage cheese, peppers &amp; mint mayo</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹150*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Classic Veg Club</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Triple-layered toast with melted cheese</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹140*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Peri-Peri Loaded Fries</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Crispy fries with warm cheese sauce</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹160*</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bg-light-surface-container-low p-gutter-md rounded-sm notebook-ruled border-l-4 border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Bowls &amp; plates</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Page 06</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">White Sauce Penne</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Creamy alfredo with sweet corn &amp; garlic bread</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹190*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Crispy Veg Burger</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Herb patty, lettuce &amp; house burger dip</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹130*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Cheesy Garlic Bread</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Four toasted slices with oregano &amp; mozzarella</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹140*</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Desserts Panel -->
+          <div role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" tabindex="0" hidden class="menu-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="bg-light-surface-container-lowest p-gutter-md rounded-sm notebook-ruled border-l-4 border-coral-tape flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Warm &amp; sweet</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Page 07</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Belgian Choco Waffle</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Warm waffle with dark chocolate &amp; vanilla scoop</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹180*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Sizzling Walnut Brownie</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fudge brownie with hot chocolate sauce</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹200*</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bg-light-surface-container-low p-gutter-md rounded-sm notebook-ruled border-l-4 border-light-outline-variant flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Pastries &amp; scoops</h3>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Page 08</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Dutch Truffle Pastry</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Soft chocolate sponge &amp; silky ganache</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹110*</span>
+                </li>
+                <li class="flex items-baseline justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-title text-title-sm text-light-primary" data-design-text-token="title-sm">Biscoff Cheesecake Jar</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Crushed biscuit base &amp; whipped cream cheese</p>
+                  </div>
+                  <span class="font-label text-label-md text-light-secondary shrink-0 tabular-nums" data-design-text-token="label-md">₹190*</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STANDOUT FEATURE: "Celebrate here" strip for birthdays, labelled "ask the cafe", with an Instagram button -->
+    <section aria-labelledby="celebrate-heading" class="relative">
+      <div data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-secondary text-light-on-secondary p-gutter-lg rounded-sm shadow-md border-2 border-light-primary -rotate-1 flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">
+              ask the cafe
+            </span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cake</span>
+          </div>
+          <h2 id="celebrate-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-secondary" data-design-text-token="headline-lg-mobile">
+            Celebrate here
+          </h2>
+          <p class="font-body text-body-md text-light-on-secondary/95 max-w-prose text-pretty" data-design-text-token="body-md">
+            Planning a birthday or small get-together? Ask us about saving a corner table, fairy lights, and cake-cutting setups.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <a href="https://www.instagram.com/the_momentscafe/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-lg shadow-sm transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-lg">Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY: Pinboard with uneven sizes -->
+    <section aria-labelledby="gallery-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex items-baseline justify-between gap-gutter-sm">
+        <h2 id="gallery-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg-mobile">
+          On the pinboard
+        </h2>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Snapshots from the tables</span>
+      </div>
+
+      <div class="bg-light-surface-container p-gutter-md rounded-md border-2 border-dashed border-light-outline-variant grid grid-cols-2 gap-gutter-md items-start">
+        <!-- Left Column (uneven tall/wide mix) -->
+        <div class="flex flex-col gap-gutter-md">
+          <figure class="relative bg-light-surface-container-lowest p-gutter-xs pb-gutter-sm rounded-xs shadow-sm border border-light-outline-variant -rotate-1">
+            <span aria-hidden="true" class="material-symbols-outlined text-light-secondary text-title-md absolute -top-3 left-1/2 -translate-x-1/2" style="font-variation-settings: &#39;FILL&#39; 1;">push_pin</span>
+            <div class="w-full aspect-[4/3] overflow-hidden mb-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7adAlFlMl7zE02rsqjyFjO5240wBgR2yLdyJZXtbYgHSPrzC-U1rrv1Molp7qO5irJoC6awFu3OHRzeJ3iHQA8y-3UB1TiqMjdKLzJ4jAIx73XmDFq0uOvR4h--P2k-v5LYH2tsjEXcQrOD8KNZ5eOMwHZivcc_AunuqDum1d_v7sZ2a0FmJ1bAuYgouCSoeA75KCv_mYTEqhXRM4E6wHH7e7PAXwnvKhoPBqV1i7RCD0YfCr52jRq5wi8kS5Mss" alt="Friends clinking cold coffee glasses over a wooden table" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="font-headline text-headline-sm text-light-primary text-center" data-design-text-token="headline-sm">Evening catch-ups</figcaption>
+          </figure>
+
+          <figure class="relative bg-light-surface-container-lowest p-gutter-xs pb-gutter-sm rounded-xs shadow-sm border border-light-outline-variant rotate-2">
+            <span aria-hidden="true" class="material-symbols-outlined text-light-secondary text-title-md absolute -top-3 left-1/2 -translate-x-1/2" style="font-variation-settings: &#39;FILL&#39; 1;">push_pin</span>
+            <div class="w-full aspect-[3/4] overflow-hidden mb-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8ikZ6ScPBek7gwxb_FSDcZV5MRM_VocyMN5DjMb-y7FXpPPwQnz-8VTPO_rNoaEzDZxSDdamzBGmwTjNfsUPJFVbPvaxrTw6Si8WEAW8uSG0r8f6mjTQtUSUj7kQ9Q-eTGT4GMCf_rTa6I-QjccK7IplLHNtbwgh8PDbOP_lzispO8y3ntY83eHzmoIW4DZCbkZMrmi-HKAmJXKiIHcdeNWA6x2pySqFCP198KfbjL58MAHN-onjAlUnLF7SP7jcmGw" alt="Grilled cheese sandwich with potato wedges on kraft paper" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="font-headline text-headline-sm text-light-primary text-center" data-design-text-token="headline-sm">Toasted &amp; crispy</figcaption>
+          </figure>
+        </div>
+
+        <!-- Right Column (uneven square/landscape mix) -->
+        <div class="flex flex-col gap-gutter-md pt-gutter-md">
+          <figure class="relative bg-light-surface-container-lowest p-gutter-xs pb-gutter-sm rounded-xs shadow-sm border border-light-outline-variant rotate-1">
+            <span aria-hidden="true" class="material-symbols-outlined text-light-secondary text-title-md absolute -top-3 left-1/2 -translate-x-1/2" style="font-variation-settings: &#39;FILL&#39; 1;">push_pin</span>
+            <div class="w-full aspect-square overflow-hidden mb-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1SEZ5yXOpXgr08ZFg2N8gEOw348xc1yeZy7gE7Ask8khpzS8wz9jQ0IbYyN7lab0woq-F6K61NGqIblQbVluDBD5CzZGA5y-U8zSkM07MKO2Cc7L85PCpUilY2ZDSxcn4K1Ud63ge4bFfHXIGqxSzBrw-lmfsC4RdmujTDfwUV32dFZ-PxK54jBwIsUUfsCh24DQCgpHVUcns6OZ2nvrEK8DZaMCKwoUa24mdNsPdX5VjjXht9nktaOZq6FFdiw" alt="Belgian waffle with chocolate drizzle and ice cream" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="font-headline text-headline-sm text-light-primary text-center" data-design-text-token="headline-sm">Sweet tooth hour</figcaption>
+          </figure>
+
+          <figure class="relative bg-light-surface-container-lowest p-gutter-xs pb-gutter-sm rounded-xs shadow-sm border border-light-outline-variant -rotate-2">
+            <span aria-hidden="true" class="material-symbols-outlined text-light-secondary text-title-md absolute -top-3 left-1/2 -translate-x-1/2" style="font-variation-settings: &#39;FILL&#39; 1;">push_pin</span>
+            <div class="w-full aspect-[4/3] overflow-hidden mb-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDl13Hb7JByLSN6VxSvi3TvzYnE5DDaB_kuvSlfttbaVTKgVBaF9H5vL_dcBnWa3xwCYvbi60FnPfpApBObqkNJxowKN9uirdziBMimC58Don1ozFoeFbyAnK1vYQmw6m0BDrrdboGpUwSO_sPUVXR0aHSjJ8LBP97KORx5mhOHkQvOaHdHbl-jZNN_gdyeymCXBOu8CHTJdyuxZ7FCOJ2MzSc2ztZVMqLtwIr875D09fT-OwU77613ZD1eLh1fpSn_" alt="Small birthday table with cake, sparkler candle, and fairy lights" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="font-headline text-headline-sm text-light-primary text-center" data-design-text-token="headline-sm">Birthday corners</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT SECTION: Styled as a postcard with address, timings placeholder, Open in Maps, phone, and WhatsApp reservation form -->
+    <section id="visit" aria-labelledby="visit-heading" class="flex flex-col gap-gutter-md scroll-mt-16">
+      <h2 id="visit-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg-mobile">
+        Visit or save a table
+      </h2>
+
+      <div class="bg-light-surface-container-lowest rounded-sm border border-light-outline-variant shadow-md overflow-hidden">
+        <!-- Postcard Airmail Top Border -->
+        <div aria-hidden="true" class="h-2 w-full postcard-stripes"></div>
+
+        <div class="p-gutter-md md:p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <!-- Left Side: Address, Timings, Maps, Phone -->
+          <div class="flex flex-col justify-between gap-gutter-md md:border-r md:border-light-outline-variant md:pr-gutter-lg">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary" data-design-text-token="label-sm">Postcard to</span>
+                <p class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">The Moment&#39;s Cafe</p>
+              </div>
+              <!-- Postage Stamp -->
+              <div class="px-gutter-sm py-gutter-xs border-2 border-dashed border-light-secondary rounded-xs text-center rotate-3 shrink-0">
+                <p class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">DELHI</p>
+                <p class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">110053</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0 mt-gutter-xs" aria-hidden="true">location_on</span>
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  C-89, Gali No. 3, C Block, Bhajanpura, Delhi 110053
+                </p>
+              </div>
+
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0 mt-gutter-xs" aria-hidden="true">schedule</span>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  12 pm to 11 pm (sample timings)
+                </p>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0" aria-hidden="true">call</span>
+                <a href="tel:+919312655343" class="font-label text-label-lg text-light-primary underline decoration-light-outline-variant hover:text-light-secondary tabular-nums" data-design-text-token="label-lg">
+                  93126 55343 (demo)
+                </a>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="https://maps.google.com/?q=C-89,+Gali+No.+3,+C+Block,+Bhajanpura,+Delhi+110053" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-opacity duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Open in Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side: WhatsApp Reservation Form -->
+          <form id="whatsapp-booking-form" class="flex flex-col gap-gutter-sm">
+            <p class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Book a table on WhatsApp</p>
+
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Your name</span>
+              <input id="booking-name" type="text" required placeholder="e.g. Riya" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Guests</span>
+                <input id="booking-guests" type="number" min="1" max="20" value="2" required class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">When</span>
+                <input id="booking-time" type="text" required placeholder="Today, 6 PM" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Note (optional)</span>
+              <input id="booking-note" type="text" placeholder="Birthday table, corner seat..." class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+            </label>
+
+            <button type="submit" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-secondary text-light-on-secondary shadow-sm transition-transform duration-state-change ease-state-change hover:opacity-90 active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book on WhatsApp</span>
+            </button>
+
+            <p id="booking-feedback" hidden class="font-body text-body-sm text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-sm" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+      <div>
+        <p class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">The Moment&#39;s Cafe</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">C-89, Gali No. 3, C Block, Bhajanpura, Delhi 110053</p>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+        Unofficial demo
+      </span>
+    </footer>
+
+  </main>
+
+  <!-- Fixed WhatsApp / Call / Directions bar on phones -->
+  <nav aria-label="Quick contact actions" class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-light-surface-container-lowest border-t border-light-outline-variant shadow-lg">
+    <div class="grid grid-cols-3 divide-x divide-light-outline-variant">
+      <a href="https://wa.me/919312655343?text=Hi%20The%20Moment&#39;s%20Cafe%2C%20I&#39;d%20like%20to%20book%20a%20table." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm bg-light-secondary text-light-on-secondary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">WhatsApp</span>
+      </a>
+      <a href="tel:+919312655343" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-primary hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Call</span>
+      </a>
+      <a href="https://maps.google.com/?q=C-89,+Gali+No.+3,+C+Block,+Bhajanpura,+Delhi+110053" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm text-light-primary hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Directions</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      // Menu notebook tabs
+      var tabs = document.querySelectorAll('[data-menu-tab]');
+      var panels = document.querySelectorAll('.menu-panel');
+
+      function activateTab(tabEl) {
+        var target = tabEl.getAttribute('data-menu-tab');
+        tabs.forEach(function (t) {
+          var isSelected = t === tabEl;
+          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          t.setAttribute('tabindex', isSelected ? '0' : '-1');
+          if (isSelected) {
+            t.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+            t.classList.add('bg-light-primary', 'text-light-on-primary');
+          } else {
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          }
+        });
+
+        panels.forEach(function (p) {
+          if (p.id === 'panel-' + target) {
+            p.removeAttribute('hidden');
+          } else {
+            p.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateTab(tab);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (index + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') nextIdx = (index - 1 + tabs.length) % tabs.length;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            tabs[nextIdx].focus();
+            activateTab(tabs[nextIdx]);
+          }
+        });
+      });
+
+      // WhatsApp reservation form
+      var form = document.getElementById('whatsapp-booking-form');
+      var feedback = document.getElementById('booking-feedback');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('booking-name').value || '').trim();
+          var guests = (document.getElementById('booking-guests').value || '2').trim();
+          var when = (document.getElementById('booking-time').value || '').trim();
+          var note = (document.getElementById('booking-note').value || '').trim();
+
+          var msg = "Hi The Moment's Cafe! I'd like to book a table for " + guests + " under " + name + " (" + when + ").";
+          if (note) msg += " Note: " + note;
+
+          var url = "https://wa.me/919312655343?text=" + encodeURIComponent(msg);
+          if (feedback) {
+            feedback.textContent = "Opening WhatsApp message for " + name + " (" + guests + " guests, " + when + ")…";
+            feedback.removeAttribute('hidden');
+          }
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
